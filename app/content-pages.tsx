@@ -1,7 +1,7 @@
 import { cache, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Bean, Globe2, Mail, MapPin, Package } from "lucide-react";
+import { Globe2, Mail, MapPin, Package } from "lucide-react";
 import { getPublishedProduct, getPublishedProducts, productPhoto, productSpecifications, type Product } from "../lib/catalog";
 import { brand, coffeeProcesses, contactPath, isInquiryKind, isMarket, isProductSlug, lotAvailability, photos, sitePath, type Language } from "../lib/coffee";
 import { BuyerGuide } from "./buyer-guide";
@@ -219,7 +219,12 @@ async function Contact({ language, query }: { language: Language; query: Awaited
   const market = query.market && isMarket(query.market) ? query.market : undefined;
   const kind = query.kind && isInquiryKind(query.kind) ? query.kind : undefined;
   const slug = typeof query.product === "string" ? query.product : "";
-  const product = slug && isProductSlug(slug) ? (await lookupProduct(slug)).product : null;
+  const products = await getPublishedProducts() ?? [];
+  const product = products.find(item => item.slug === slug);
+  const choices = products.map(item => ({
+    slug: item.slug,
+    label: t(item.nameEn, item.nameAm) + (item.lotReference ? " · " + item.lotReference : ""),
+  }));
   const context = { market, kind, product: product?.slug };
   const path = contactPath("en", context);
   return <SiteShell language={language} path="/contact" switchPath={path}>
@@ -227,8 +232,7 @@ async function Contact({ language, query }: { language: Language; query: Awaited
       <Mail size={25} aria-hidden="true"/>
     </PageHeading>
     <section className="shell section contact-section">
-      {product && <p className="contact-product"><Bean size={18}/><span>{t("Product", "ምርት")} <a href={sitePath(language, `/products/${product.slug}`)}>{t(product.nameEn, product.nameAm)}</a></span></p>}
-      <InquiryForm language={language} status={query.inquiry} initialMarket={market} initialKind={kind} product={product?.slug}/>
+      <InquiryForm language={language} status={query.inquiry} initialMarket={market} initialKind={kind} initialProduct={product?.slug} products={choices}/>
       <section className="buyer-faq" aria-labelledby="buyer-faq-heading">
         <h2 id="buyer-faq-heading">{t("Buyer questions", "የገዢዎች ጥያቄዎች")}</h2>
         <details>
