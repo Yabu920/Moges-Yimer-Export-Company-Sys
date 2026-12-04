@@ -178,15 +178,13 @@ section[id],div[id],form[id]{scroll-margin-top:24px}
 .catalog-card h2 a:hover{color:#71512c}
 .catalog-card p,.service-card p{margin-top:12px;color:var(--muted);overflow-wrap:anywhere}
 .service-card{display:grid;gap:10px;align-content:start;grid-template-rows:auto auto 1fr auto}
-.service-card>svg,.contact-product>svg{color:#8a6133;flex:none}
+.service-card>svg{color:#8a6133;flex:none}
 .service-card .button{justify-self:start;margin-top:12px}
 .breadcrumb{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);margin-bottom:24px;overflow-wrap:anywhere}
 .product-layout{align-items:start}
 .product-spec{white-space:pre-wrap;overflow-wrap:anywhere}
 .product-spec h2{font-size:1.55rem;margin-bottom:7px}
 .product-detail .section-copy>p{white-space:pre-line;overflow-wrap:anywhere}
-.contact-product{display:flex;gap:10px;align-items:center;margin-bottom:20px;padding:10px 15px;border:1px solid var(--line);border-radius:4px;background:#f4efe4}
-.contact-product a{font-weight:700;text-underline-offset:.15em}
 .not-found p{margin:12px 0 24px}
 .admin-catalog-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .admin-products{list-style:none;padding:0;margin:20px 0;display:grid;gap:7px}

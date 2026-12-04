@@ -4,12 +4,13 @@ import { useState } from "react";
 import { Globe2, MapPin } from "lucide-react";
 import type { InquiryKind, Language, Market } from "../lib/coffee";
 
-export function InquiryForm({ language, status, initialMarket = "international", initialKind = "availability", product }: {
+export function InquiryForm({ language, status, initialMarket = "international", initialKind = "availability", initialProduct, products }: {
   language: Language;
   status?: string;
   initialMarket?: Market;
   initialKind?: InquiryKind;
-  product?: string;
+  initialProduct?: string;
+  products: { slug: string; label: string }[];
 }) {
   const [market, setMarket] = useState<Market>(initialMarket);
   const am = language === "am";
@@ -21,7 +22,6 @@ export function InquiryForm({ language, status, initialMarket = "international",
     status === "unavailable" ? t("The inquiry service is temporarily unavailable. Please try again later.", "ጥያቄ መላክ ለጊዜው አይቻልም። እባክዎ ቆይተው ይሞክሩ።") : "";
   return <form action="/api/inquiries" method="post" className="inquiry-form" id={feedback ? undefined : "inquire"}>
     <input type="hidden" name="language" value={language}/>
-    {product && <input type="hidden" name="product" value={product}/>}
     <fieldset className="buyer-options">
       <legend className="sr-only">{t("Choose your market", "የገበያ ዓይነት ይምረጡ")}</legend>
       <label className="buyer-option">
@@ -42,6 +42,13 @@ export function InquiryForm({ language, status, initialMarket = "international",
         <label className="wide">{t("Company or roastery (optional)", "ድርጅት ወይም የቡና መቁያ ስም (አማራጭ)")}<input name="company" maxLength={120} autoComplete="organization"/></label>
         <label>{market === "international" ? t("Country or destination port (optional)", "አገር ወይም የመድረሻ ወደብ (አማራጭ)") : t("Delivery city (optional)", "የማድረሻ ከተማ (አማራጭ)")}<input name="destination" maxLength={120}/></label>
         <label>{t("Estimated quantity (optional)", "ግምታዊ መጠን (አማራጭ)")}<input name="quantity" maxLength={60} placeholder={t("e.g. 500 kg or 20 bags", "ለምሳሌ 500 ኪ.ግ. ወይም 20 ከረጢት")}/></label>
+        {products.length > 0 && <label className="wide">
+          {t("Coffee or lot (optional)", "ቡና ወይም ሎት (አማራጭ)")}
+          <select name="product" defaultValue={initialProduct ?? ""}>
+            <option value="">{t("Any coffee or not sure yet", "ማንኛውም ቡና ወይም ገና አልወሰንኩም")}</option>
+            {products.map(product => <option key={product.slug} value={product.slug}>{product.label}</option>)}
+          </select>
+        </label>}
         <label className="wide">{t("Inquiry type", "የጥያቄ ዓይነት")}<select name="kind" defaultValue={initialKind}>
           <option value="availability">{t("Availability and pricing", "አቅርቦትና ዋጋ")}</option>
           <option value="sample">{t("Sample request", "የናሙና ጥያቄ")}</option>
