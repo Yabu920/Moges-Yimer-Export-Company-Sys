@@ -110,40 +110,49 @@ async function Products({ language, query }: { language: Language; query: Awaite
   const switchPath = filters.size ? `/products?${filters}` : "/products";
   return <SiteShell language={language} path="/products" switchPath={switchPath}>
     <PageHeading title={t("Coffee Products", "የቡና ምርቶች")} description={t("Explore our coffee catalog and ask about current availability.", "የቡና ምርቶቻችንን ይመልከቱ። ስለ ወቅታዊ አቅርቦትም ይጠይቁ።")}/>
-    <section className="shell section">
-      {!!products?.length && <form className="catalog-filters form-grid" method="get" action={url}>
-        <label>{t("Search by name, origin or grade", "በስም፣ በመገኛ ወይም በደረጃ ይፈልጉ")}<input type="search" name="q" defaultValue={keyword} maxLength={80}/></label>
-        <label>{t("Processing method", "የአዘገጃጀት ዘዴ")}<select name="process" defaultValue={process}>
-          <option value="">{t("All methods", "ሁሉም ዘዴዎች")}</option>
-          {coffeeProcesses.filter(item => products.some(product => product.processing === item.key)).map(item => <option key={item.key} value={item.key}>{item[language]}</option>)}
-        </select></label>
-        <label>{t("Availability", "አቅርቦት")}<select name="availability" defaultValue={availability}>
-          <option value="">{t("Any availability", "ሁሉም ሁኔታዎች")}</option>
-          {lotAvailability.map(item => <option key={item.key} value={item.key}>{item[language]}</option>)}
-        </select></label>
-        <button type="submit" className="button button-dark">{t("Search", "ፈልግ")}</button>
-        {(keyword || process || availability) && <a className="button button-light" href={url}>{t("Clear filters", "ማጣሪያዎችን አጽዳ")}</a>}
-      </form>}
-      {visible?.length ? <div className="catalog-grid">{visible.map(product => {
-        const photo = productPhoto(product);
-        const facts = productSpecifications(product, language);
-        const href = sitePath(language, `/products/${product.slug}`);
-        return <article className="catalog-card" key={product.slug}>
-          <a href={href} tabIndex={-1} aria-hidden="true"><img src={photo.url} alt="" loading="lazy" decoding="async"/></a>
-          <div>
-            <h2><a href={href}>{t(product.nameEn, product.nameAm)}</a></h2>
-            {facts.length > 0 && <dl className="trade-specifications catalog-specifications">{facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>}
-            <p>{t(product.descriptionEn, product.descriptionAm)}</p>
-          </div>
-        </article>;
-      })}</div> : <div className="section-copy">
-        <p>{!products
-          ? t("The catalogue is temporarily unavailable.", "ካታሎጉን ለጊዜው ማየት አይቻልም።")
-          : products.length
-            ? t("No coffee matches these filters.", "ከዚህ ፍለጋ ጋር የሚዛመድ ቡና የለም።")
-            : t("The catalogue has no published products at the moment.", "በአሁኑ ጊዜ በካታሎጉ ላይ የታተመ ምርት የለም።")}</p>
-        <a className="button button-dark" href={contactPath(language)}>{t("Ask About Coffee", "ስለ ቡና ይጠይቁ")}</a>
-      </div>}
+    <section className="shell section catalog-section">
+      <div className={products?.length ? "catalog-layout" : undefined}>
+        {!!products?.length && <form className="catalog-filters form-grid" method="get" action={url} aria-labelledby="catalog-filter-title">
+          <h2 id="catalog-filter-title">{t("Filter coffee", "ቡና ያጣሩ")}</h2>
+          <label>{t("Search by name, origin or grade", "በስም፣ በመገኛ ወይም በደረጃ ይፈልጉ")}<input type="search" name="q" defaultValue={keyword} maxLength={80}/></label>
+          <label>{t("Processing method", "የአዘገጃጀት ዘዴ")}<select name="process" defaultValue={process}>
+            <option value="">{t("All methods", "ሁሉም ዘዴዎች")}</option>
+            {coffeeProcesses.filter(item => products.some(product => product.processing === item.key)).map(item => <option key={item.key} value={item.key}>{item[language]}</option>)}
+          </select></label>
+          <label>{t("Availability", "አቅርቦት")}<select name="availability" defaultValue={availability}>
+            <option value="">{t("Any availability", "ሁሉም ሁኔታዎች")}</option>
+            {lotAvailability.map(item => <option key={item.key} value={item.key}>{item[language]}</option>)}
+          </select></label>
+          <button type="submit" className="button button-dark">{t("Search", "ፈልግ")}</button>
+          {(keyword || process || availability) && <a className="button button-light" href={url}>{t("Clear filters", "ማጣሪያዎችን አጽዳ")}</a>}
+        </form>}
+        <div className="catalog-results">
+          {!!products?.length && <p className="catalog-count">
+            {t(`${visible?.length ?? 0} of ${products.length} coffees`, `ከ${products.length} የቡና ምርቶች ${visible?.length ?? 0}`)}
+          </p>}
+          {visible?.length ? <div className="catalog-grid">{visible.map(product => {
+            const photo = productPhoto(product);
+            const facts = productSpecifications(product, language);
+            const href = sitePath(language, `/products/${product.slug}`);
+            return <article className="catalog-card" key={product.slug}>
+              <a href={href} tabIndex={-1} aria-hidden="true"><img src={photo.url} alt="" loading="lazy" decoding="async"/></a>
+              <div>
+                <h2><a href={href}>{t(product.nameEn, product.nameAm)}</a></h2>
+                {facts.length > 0 && <dl className="trade-specifications catalog-specifications">{facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>}
+                <p>{t(product.descriptionEn, product.descriptionAm)}</p>
+                <a className="button button-light" href={href} aria-label={t(`View details for ${product.nameEn}`, `የ${product.nameAm} ዝርዝር ይመልከቱ`)}>{t("View details", "ዝርዝሩን ይመልከቱ")}</a>
+              </div>
+            </article>;
+          })}</div> : <div className="section-copy">
+            <p>{!products
+              ? t("The catalogue is temporarily unavailable.", "ካታሎጉን ለጊዜው ማየት አይቻልም።")
+              : products.length
+                ? t("No coffee matches these filters.", "ከዚህ ፍለጋ ጋር የሚዛመድ ቡና የለም።")
+                : t("The catalogue has no published products at the moment.", "በአሁኑ ጊዜ በካታሎጉ ላይ የታተመ ምርት የለም።")}</p>
+            <a className="button button-dark" href={contactPath(language)}>{t("Ask About Coffee", "ስለ ቡና ይጠይቁ")}</a>
+          </div>}
+        </div>
+      </div>
       <aside className="guide-callout">
         <h3>{t("Comparing coffee lots?", "የቡና ሎቶችን እያነጻጸሩ ነው?")}</h3>
         <p>{t("Compare origin, processing method, grade and harvest. Before deciding, ask which lot is currently available and whether a representative sample can be sent.", "መገኛውን፣ አዘገጃጀቱን፣ ደረጃውንና የምርት ወቅቱን ያነጻጽሩ። ከመወሰንዎ በፊት የትኛው ሎት እንዳለና ሎቱን የሚወክል ናሙና መላክ እንደሚቻል ይጠይቁ።")}</p>
