@@ -1,4 +1,4 @@
-import { Bean, Globe2, MapPin } from "lucide-react";
+import { Bean, FlaskConical, Globe2, MapPin } from "lucide-react";
 import { getPublishedProducts, productPhoto } from "../lib/catalog";
 import { contactPath, photos, sitePath, type Language } from "../lib/coffee";
 import { BuyingSteps } from "./buyer-guide";
@@ -10,37 +10,31 @@ export async function CoffeeSite({ language }: { language: Language }) {
   const image = coffee && productPhoto(coffee);
   return <SiteShell language={language} path="/">
     <section className="hero" aria-labelledby="home-title">
-      <div className="hero-inner">
+      <div className="shell hero-inner">
         <div className="hero-copy">
-          <p className="eyebrow"><span/>{t("ETHIOPIAN COFFEE EXPORTER", "የኢትዮጵያ ቡና ላኪ")}</p>
-          <h1 id="home-title">{t("Ethiopian coffee", "የኢትዮጵያ ቡና")}<br/><em>{t("from the source.", "ከመገኛው።")}</em></h1>
-          <p className="hero-description">{t("Explore green coffee from Moges Yimer Beyene for local purchase and international trade.", "ለአገር ውስጥ ግዢና ለውጭ ንግድ የሞገስ ይመር በየነን ያልተቆላ ቡና ይመልከቱ።")}</p>
+          <p className="eyebrow">{t("Ethiopian coffee exporter", "የኢትዮጵያ ቡና ላኪ")}</p>
+          <h1 id="home-title">{t("Ethiopian coffee", "የኢትዮጵያ ቡና")}<span>{t("from the source.", "ከመገኛው።")}</span></h1>
+          <p className="hero-description">{t("Source Ethiopian green coffee for your roastery or import business. Explore the catalog or request a sample from Moges Yimer Beyene.", "ለቡና መቁያ ወይም ለአስመጪ ንግድዎ ያልተቆላ የኢትዮጵያ ቡና ያግኙ። ካታሎጉን ይመልከቱ ወይም ከሞገስ ይመር በየነ ናሙና ይጠይቁ።")}</p>
           <div className="hero-actions">
             <a className="button button-primary" href={sitePath(language, "/products")}>{t("Explore Our Coffee", "ቡናችንን ይመልከቱ")}</a>
             <a className="button button-outline" href={contactPath(language, { kind: "sample" })}>{t("Request a Sample", "ናሙና ይጠይቁ")}</a>
           </div>
         </div>
-        <div className="hero-art">
-          <div className="hero-orbit" aria-hidden="true"/>
-          <figure className="hero-media">
-            <img src={photos.yard} srcSet="/coffee/drying-yard-small.webp 640w, /coffee/drying-yard.webp 1040w"
-              sizes="(max-width: 760px) 80vw, 43vw" fetchPriority="high" alt={t("Coffee drying beds set against green hills", "በአረንጓዴ ኮረብቶች ፊት የተዘጋጁ የቡና ማድረቂያ መደቦች")}/>
-            <figcaption>{t("Coffee drying beds", "የቡና ማድረቂያ መደቦች")}</figcaption>
-          </figure>
-          <div className="hero-cherries" aria-hidden="true"><img src="/coffee/cherries-small.webp" alt="" width="280" height="373" decoding="async"/></div>
-          <div className="hero-beans" aria-hidden="true"><img src="/coffee/green-coffee-small.webp" alt="" width="380" height="506" decoding="async"/></div>
-          <div className="hero-weave" aria-hidden="true"/>
-        </div>
+        <figure className="hero-media">
+          <img src={photos.yard} srcSet="/coffee/drying-yard-small.webp 640w, /coffee/drying-yard.webp 1040w"
+            sizes="(max-width: 760px) 100vw, 56vw" fetchPriority="high" alt={t("Coffee drying beds set against green hills", "በአረንጓዴ ኮረብቶች ፊት የተዘጋጁ የቡና ማድረቂያ መደቦች")}/>
+        </figure>
       </div>
     </section>
-    <div className="market-strip">
+    <nav className="market-strip" aria-label={t("Coffee buying options", "የቡና ግዢ አማራጮች")}>
       <div className="shell market-inner">
-        <span><Bean size={20}/>{t("Ethiopian Green Coffee", "ያልተቆላ የኢትዮጵያ ቡና")}</span>
-        <span><MapPin size={20}/>{t("Domestic Supply", "የአገር ውስጥ አቅርቦት")}</span>
-        <span><Globe2 size={20}/>{t("International Trade", "ዓለም አቀፍ ንግድ")}</span>
+        <a href={sitePath(language, "/products")}><Bean aria-hidden="true" size={21}/>{t("Green Coffee", "ያልተቆላ ቡና")}</a>
+        <a href={contactPath(language, { market: "domestic", kind: "availability" })}><MapPin aria-hidden="true" size={21}/>{t("Domestic Supply", "የአገር ውስጥ አቅርቦት")}</a>
+        <a href={contactPath(language, { market: "international", kind: "availability" })}><Globe2 aria-hidden="true" size={21}/>{t("Export Inquiries", "የኤክስፖርት ጥያቄ")}</a>
+        <a href={contactPath(language, { kind: "sample" })}><FlaskConical aria-hidden="true" size={21}/>{t("Coffee Samples", "የቡና ናሙናዎች")}</a>
       </div>
-    </div>
-    {coffee && image && <section className="shell split section" id="coffee">
+    </nav>
+    {coffee && image && <section className="shell split section home-coffee" id="coffee">
       <figure className="coffee-photo"><img src={image.url} alt={t(image.label, image.labelAm)} loading="lazy" decoding="async"/></figure>
       <div className="section-copy">
         <p className="eyebrow"><span/>{t("OUR COFFEE", "ቡናችን")}</p>
@@ -49,7 +43,7 @@ export async function CoffeeSite({ language }: { language: Language }) {
         <a className="button button-dark" href={sitePath(language, `/products/${coffee.slug}`)}>{t("View Product Details", "የምርቱን ዝርዝር ይመልከቱ")}</a>
       </div>
     </section>}
-    <section className="story" id="story">
+    <section className="story home-story" id="story">
       <div className="shell split section">
         <div className="section-copy">
           <p className="eyebrow"><span/>{t("ABOUT US", "ስለ እኛ")}</p>
@@ -64,11 +58,11 @@ export async function CoffeeSite({ language }: { language: Language }) {
       </div>
     </section>
     <BuyingSteps language={language}/>
-    <section className="shell section buyer-section home-buyer-banner" id="buyers">
+    <section className="shell home-buyer-banner" id="buyers">
       <h2 id="inquire">{t("Buying in Ethiopia or abroad?", "በኢትዮጵያ ውስጥ ወይስ ለውጭ ገበያ ይገዛሉ?")}</h2>
       <div className="inline-actions">
-        <a className="button button-dark" href={contactPath(language)}>{t("Send an Inquiry", "ጥያቄ ይላኩ")}</a>
-        <a className="button button-light" href={sitePath(language, "/buyer-guide")}>{t("Read the Buyer Guide", "የገዢ መመሪያውን ያንብቡ")}</a>
+        <a className="button button-primary" href={contactPath(language)}>{t("Send an Inquiry", "ጥያቄ ይላኩ")}</a>
+        <a className="button button-outline" href={sitePath(language, "/buyer-guide")}>{t("Read the Buyer Guide", "የገዢ መመሪያውን ያንብቡ")}</a>
       </div>
     </section>
   </SiteShell>;

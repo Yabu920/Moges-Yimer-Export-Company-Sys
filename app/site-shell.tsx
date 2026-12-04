@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Globe2 } from "lucide-react";
+import { Globe2, Menu } from "lucide-react";
 import { brand, contactPath, sitePath, type Language } from "../lib/coffee";
 
 export const sitePages = [
@@ -26,6 +26,12 @@ export function SiteShell({ language, path, switchPath = path, children }: {
   const name = t(brand, "ሞገስ ይመር በየነ");
   const exporter = t("Ethiopian Coffee Exporter", "የኢትዮጵያ ቡና ላኪ");
 
+  const navigationLabel = t("Main navigation", "ዋና ማውጫ");
+  const navigation = sitePages.map(page => {
+    const active = path === page.path;
+    const selected = active || (page.path === "/products" && path.startsWith("/products/"));
+    return <a key={page.path} href={sitePath(language, page.path)} aria-current={active ? "page" : undefined} data-selected={selected || undefined}>{page[language]}</a>;
+  });
   return <div className="site" lang={language}>
     <a className="skip" href="#main">{t("Skip to content", "ወደ ዋናው ይዘት ይሂዱ")}</a>
     <header className="site-header" id="top">
@@ -34,16 +40,14 @@ export function SiteShell({ language, path, switchPath = path, children }: {
           <img src="/mark.svg" width="43" height="43" alt=""/>
           <span>{name}<small>{exporter}</small></span>
         </a>
-        <nav className="nav" aria-label={t("Main navigation", "ዋና ማውጫ")}>
-          {sitePages.map(page => {
-            const active = path === page.path;
-            const selected = active || (page.path === "/products" && path.startsWith("/products/"));
-            return <a key={page.path} href={sitePath(language, page.path)} aria-current={active ? "page" : undefined} data-selected={selected || undefined}>{page[language]}</a>;
-          })}
-        </nav>
+        <nav className="nav desktop-nav" aria-label={navigationLabel}>{navigation}</nav>
         <div className="header-actions">
           {path !== "/contact" && <a className="button button-dark header-quote" href={contactPath(language, { kind: "availability", product })}>{t("Request a Quote", "ዋጋ ይጠይቁ")}</a>}
           <a className="language" href={sitePath(alternate, switchPath)} hrefLang={alternate} lang={alternate} aria-label={am ? "Read in English" : "በአማርኛ ያንብቡ"}><Globe2 size={17}/>{t("አማ", "EN")}</a>
+          <details className="mobile-menu">
+            <summary><Menu aria-hidden="true" size={21}/><span>{t("Menu", "ማውጫ")}</span></summary>
+            <nav className="nav mobile-nav" aria-label={navigationLabel}>{navigation}</nav>
+          </details>
         </div>
       </div>
     </header>
