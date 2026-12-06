@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     detailsEn: field("detailsEn"),
     detailsAm: field("detailsAm"),
     photo: field("photo"),
-    published: form.get("published") !== "false",
+    published: form.get("published") === "true",
   };
   if (
     !isProductSlug(slug) ||

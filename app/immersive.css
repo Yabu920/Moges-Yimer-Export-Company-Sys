@@ -1,0 +1,56 @@
+/* Stitch public and admin design tokens; styles remain independently scoped. */
+.site{--paper:#fff;--cream:#f7f4ec;--ink:#202b25;--forest:#102b21;--olive:#284d3d;--clay:#745a33;--muted:#46564d;--line:#d5d1c7;--mist:#f7f4ec;--lime:#c4a477;--charcoal:#102b21;--serif:Fraunces,"Noto Serif Ethiopic",Georgia,serif;--sans:Manrope,"Noto Sans Ethiopic",Arial,sans-serif}
+.site .shell{max-width:1280px}
+.site .button,.site .nav a,.site .language{border-radius:4px}
+.site .hero{position:relative;isolation:isolate;background:#102b21}
+.site .hero-inner{display:flex;align-items:center;min-height:clamp(560px,70vh,780px);padding-block:90px;position:static}
+.site .hero-copy{position:relative;z-index:1;max-width:700px}
+.site .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,6vw,5.8rem);letter-spacing:-.045em;line-height:1.04}
+.site[lang="am"] .hero h1{font-family:"Noto Serif Ethiopic",Georgia,serif;letter-spacing:normal;line-height:1.35;font-size:clamp(2.6rem,5vw,5rem)}
+.site .hero h1 span{color:#e2c99e}
+.site .hero-media{position:absolute;inset:0;z-index:-2;min-height:0;border-radius:0}
+.site .hero-media img{object-position:center;opacity:.72}
+.site .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102b21f5 0%,#102b21df 25%,#102b2180 63%,#102b2133 100%);z-index:-1}
+.site .hero .eyebrow,.site .origin-band .eyebrow{color:#e2c99e}
+.site .market-strip{background:#fff}
+.site .coffee-photo,.site .catalog-card,.site .service-card,.site .buyer-info-grid>article,.site .buyer-info-grid>li,.site .form-panel,.site .catalog-filters,.site .guide-callout,.site .gallery figure,.site .home-buyer-banner{border-radius:4px}
+.site .story{width:100%;max-width:none;border:0;border-radius:0;background:#f7f4ec}
+.site .featured-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.site .featured-heading h2{max-width:21ch;margin-top:10px}
+.site .featured-coffee .catalog-card h3{font-size:clamp(1.6rem,2.3vw,2.2rem);margin-top:12px}
+.site .featured-coffee .catalog-card .eyebrow{font-size:.75rem}
+.site .origin-band{background:#102b21;color:#fff}
+.site .origin-band .section-copy p:not(.eyebrow){color:#dce5de}
+.site .site-footer{background:#102b21}
+.site .button-primary:hover{background:#e0c69f}
+@media(max-width:800px){.site .hero-inner{min-height:560px;padding-block:65px}.site .hero::after{background:linear-gradient(90deg,#102b21ed,#102b2190)}.site .origin-band .split{grid-template-columns:1fr}}
+@media(max-width:540px){.site .hero-inner{min-height:520px}.site .hero h1{font-size:clamp(2.8rem,11vw,4rem)}.site .hero-media img{object-position:60% center}}
+.cms-workspace{--paper:#fff;--ink:#17212b;--forest:#126e4c;--olive:#105b40;--line:#e2e8f0;--mist:#f5f7fa;--muted:#64748b;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:#f5f7fa;color:#17212b;font:15px/1.6 Manrope,"Noto Sans Ethiopic",Arial,sans-serif}
+.cms-sidebar{background:#102b21;color:#fff;padding:28px 16px;display:flex;flex-direction:column;gap:32px}
+.cms-brand{text-decoration:none;font-weight:800;letter-spacing:.04em}
+.cms-brand small{display:block;font-size:10px;color:#a7c4b8;letter-spacing:.12em}
+.cms-sidebar nav{display:grid;gap:6px}
+.cms-sidebar nav a,.cms-website{padding:12px;border-radius:6px;text-decoration:none;color:#dce8e1;min-height:44px}
+.cms-sidebar nav a:hover,.cms-sidebar nav a[aria-current="page"]{background:#126e4c;color:white}
+.cms-main.admin{max-width:none;width:100%;min-width:0}
+.cms-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px;background:#fff;border-bottom:1px solid #e2e8f0;font-size:13px}
+.cms-topbar a{color:#126e4c;font-weight:700}
+.cms-body{max-width:1440px;padding:28px;margin:auto}
+.cms-main h1,.cms-main h2,.cms-main h3{font-family:Manrope,"Noto Sans Ethiopic",Arial,sans-serif;letter-spacing:normal;line-height:1.3}
+.cms-main h1{font-size:28px;margin:0 0 16px}
+.cms-main h2{font-size:20px}
+.cms-main h3{font-size:16px}
+.cms-muted{color:#475569}
+.cms-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.cms-metrics article{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:20px}
+.cms-metrics p{color:#475569;font-size:13px}
+.cms-metrics strong{font-size:30px;line-height:1.5}
+.cms-quick{display:flex;flex-wrap:wrap;gap:12px}
+.cms-main .button{border-radius:6px;min-height:44px}
+.cms-main .form-panel,.cms-main .admin-catalog,.cms-main .inbox{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:clamp(16px,3vw,24px)}
+.cms-main .form-panel{padding:20px}
+.cms-main .form-grid input,.cms-main .form-grid select,.cms-main .form-grid textarea{border:1px solid #94a3b8;border-radius:6px}
+.cms-main .inbox{margin-top:24px}
+.cms-main .admin-products li{background:#f5f7fa}
+@media(max-width:900px){.cms-workspace{grid-template-columns:1fr}.cms-sidebar{padding:16px;gap:12px}.cms-sidebar nav{display:flex;flex-wrap:wrap}.cms-website{display:none}.cms-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-body{padding:18px}.cms-topbar{padding:12px 18px}}
+@media(max-width:420px){.cms-metrics{gap:8px}.cms-metrics article{padding:12px}.cms-metrics strong{font-size:24px}.cms-sidebar nav a{padding:8px;font-size:13px}}

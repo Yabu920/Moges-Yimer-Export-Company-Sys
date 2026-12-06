@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./immersive.css";
 
 export const metadata: Metadata = {
   title: "Moges Yimer Beyene | Ethiopian Coffee Exporter",

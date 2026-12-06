@@ -58,7 +58,7 @@ function CatalogEditor({ product, creating }: { product?: Product; creating: boo
   </form>;
 }
 
-export default async function Admin({ searchParams }: { searchParams: Promise<{ save?: string; edit?: string; new?: string }> }) {
+export default async function Admin({ searchParams }: { searchParams: Promise<{ save?: string; edit?: string; new?: string; view?: string }> }) {
   const query = await searchParams;
   const user = await getChatGPTUser();
   if (!await canManageCatalog()) return <main className="shell section admin">
@@ -80,9 +80,24 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const product = products.find(item => item.slug === (query.edit ?? defaultCoffee.slug));
   const status = query.save && Object.hasOwn(feedback, query.save) ? feedback[query.save] : "";
 
-  return <main className="shell section admin">
-    <a href="/">Visit website</a>
-    <h1>Site administration</h1>
+  const view = creating || query.edit || query.save ? "products" : query.view === "products" || query.view === "inquiries" ? query.view : "overview";
+  const tabs = [{id:"overview", label:"Overview"}, {id:"products", label:"Coffee products"}, {id:"inquiries", label:"Buyer inquiries"}];
+  return <div className="cms-workspace">
+    <aside className="cms-sidebar">
+      <a className="cms-brand" href="/admin">MOGES YIMER<small>CMS WORKSPACE</small></a>
+      <nav aria-label="CMS navigation">{tabs.map(tab => <a key={tab.id} href={"/admin?view="+tab.id} aria-current={view===tab.id?"page":undefined}>{tab.label}</a>)}</nav>
+      <a className="cms-website" href="/">View website ↗</a>
+    </aside>
+    <main className="admin cms-main" id="cms-main">
+      <header className="cms-topbar"><span>Workspace / {tabs.find(tab=>tab.id===view)?.label}</span><a href="/">View website ↗</a></header>
+      <div className="cms-body">
+      <h1>{view==="overview"?"Business overview":view==="products"?"Coffee products":"Buyer inquiries"}</h1>
+      {view==="overview" && <>
+        <p className="cms-muted">Manage your catalog and buyer inquiries. Counts reflect the current catalog and latest 100 inquiries, not lifetime analytics.</p>
+        <div className="cms-metrics">{[{label:"Catalog products",value:products.length},{label:"Published",value:products.filter(p=>p.published).length},{label:"Drafts",value:products.filter(p=>!p.published).length},{label:"Recent sample requests",value:messages.filter(m=>m.kind==="sample").length},{label:"Recent price inquiries",value:messages.filter(m=>m.kind==="availability").length},{label:"Recent general inquiries",value:messages.filter(m=>m.kind==="general").length}].map(item=><article key={item.label}><p>{item.label}</p><strong>{item.value}</strong></article>)}</div>
+        <div className="cms-quick"><a className="button button-dark" href="/admin?new=1">Add product</a><a className="button button-light" href="/admin?view=inquiries">Review inquiries</a></div>
+      </>}
+      {view==="products" && 
     <section className="admin-catalog">
       <div className="admin-catalog-header"><h2>Coffee catalog</h2><a className="button button-light" href="/admin?new=1">Add product</a></div>
       <ul className="admin-products">{products.map(item => <li key={item.slug}>
@@ -92,8 +107,8 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       </li>)}</ul>
       {status && <p className="form-status" role={query.save === "done" ? "status" : "alert"}>{status}</p>}
       {creating || product ? <CatalogEditor key={creating ? "new" : product?.slug} product={creating ? undefined : product} creating={creating}/> : <p>Select a product to edit it.</p>}
-    </section>
-    <section className="inbox">
+    </section>}
+    {(view==="inquiries" || view==="overview") && <section className="inbox">
       <h2>Buyer inquiries</h2>
       {messages.length === 0 ? <p>No inquiries yet.</p> : <ul>
         {messages.map(item => <li key={item.id}>
@@ -109,6 +124,6 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <time dateTime={new Date(item.createdAt).toISOString()}>{new Intl.DateTimeFormat("en-ET", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Addis_Ababa" }).format(item.createdAt)}</time>
         </li>)}
       </ul>}
-    </section>
-  </main>;
+    </section>}
+    </div></main></div>;
 }
