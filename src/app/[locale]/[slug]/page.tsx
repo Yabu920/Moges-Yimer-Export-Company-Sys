@@ -1,0 +1,11 @@
+import Link from "next/link";
+import Image from "next/image";
+import {notFound} from "next/navigation";
+import type {Metadata} from "next";
+import {isLocale,pages,path,locales} from "@/lib/content";
+import {Header,Footer} from "@/components/public-shell";
+import {BuyerOptions} from "@/components/buyer-options";
+type Props={params:Promise<{locale:string;slug:string}>};
+export function generateStaticParams(){return locales.flatMap(locale=>pages.map(p=>({locale,slug:p.slug})));}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {locale,slug}=await params;const p=pages.find(x=>x.slug===slug);return isLocale(locale)&&p?{title:p.title[locale],description:p.intro[locale]}:{};}
+export default async function Content({params}:Props){const {locale,slug}=await params;if(!isLocale(locale))notFound();const page=pages.find(x=>x.slug===slug);if(!page)notFound();const am=locale==="am";return <><a className="skip" href="#content">{am?"ወደ ይዘት ይሂዱ":"Skip to content"}</a><Header locale={locale} slug={slug}/><main id="content"><section className="page-hero ivory"><div className="wrap"><Link className="breadcrumb" href={path(locale)}>{am?"መነሻ":"Home"} /</Link><h1>{page.title[locale]}</h1><p>{page.intro[locale]}</p></div></section><section className="wrap section">{slug==="buyer-center"?<BuyerOptions locale={locale}/>:slug==="coffee"?<div className="coffee-feature"><div className="photo"><Image src="/media/green-coffee.webp" alt={am?"ያልተቆላ ቡና":"Green coffee beans"} fill sizes="(max-width:760px) 100vw,50vw"/></div><div className="editorial"><h2>{am?"የቡና አቅርቦት":"Coffee offerings"}</h2><p>{am?"ገና የታተመ ሎት የለም።":"No verified lots have been published yet."}</p><Link className="btn" href={path(locale,"buyer-center")}>{am?"የገዢ ማዕከል":"Buyer center"}</Link></div></div>:page.sections.length?page.sections.map(s=><article key={s.title.en} className="editorial"><h2>{s.title[locale]}</h2><p>{s.body[locale]}</p></article>):<div className="notice"><p>{am?"ይህ የግንባታ ማሳያ ነው።":"This feature is in development. No personal information is collected here."}</p><Link className="text-link" href={path(locale,"buyer-center")}>{am?"ወደ ገዢ ማዕከል":"Back to buyer center"} →</Link></div>}</section></main><Footer locale={locale}/></>}
