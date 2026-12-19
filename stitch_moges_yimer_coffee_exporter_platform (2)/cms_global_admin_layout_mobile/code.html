@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Admin Layout (Mobile) — Moges Yimer CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#16865D",
+        "on-primary": "#FFFFFF",
+        "primary-hover": "#126E4C",
+        "primary-soft": "#E8F5EF",
+        "primary-text": "#0F6646",
+        sidebar: "#102B21",
+        "sidebar-hover": "#193D30",
+        "sidebar-active": "#16865D",
+        "on-sidebar": "#FFFFFF",
+        "on-sidebar-muted": "#A7C4B8",
+        surface: "#FFFFFF",
+        "surface-muted": "#F5F7FA",
+        "surface-subtle": "#EDF1F5",
+        "on-surface": "#17212B",
+        "secondary-text": "#475569",
+        outline: "#E2E8F0",
+        "outline-strong": "#CBD5E1",
+        info: "#2563EB",
+        "info-soft": "#EFF6FF",
+        warning: "#D97706",
+        "warning-text": "#B45309",
+        "warning-soft": "#FFFBEB",
+        error: "#DC2626",
+        "error-soft": "#FEF2F2"
+      },
+      fontFamily: {
+        display: ["Inter", "Manrope", "sans-serif"],
+        headline: ["Inter", "Manrope", "sans-serif"],
+        title: ["Inter", "Manrope", "sans-serif"],
+        body: ["Inter", "Manrope", "sans-serif"],
+        label: ["Inter", "Manrope", "sans-serif"],
+        ethiopic: ["Noto Sans Ethiopic", "sans-serif"]
+      },
+      fontSize: {
+        "display-md": ["28px", { lineHeight: "36px", letterSpacing: "-0.4px", fontWeight: "600" }],
+        "headline-lg": ["22px", { lineHeight: "30px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-md": ["18px", { lineHeight: "26px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "title-md": ["15px", { lineHeight: "22px", fontWeight: "600" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.2px", fontWeight: "600" }],
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.5px", fontWeight: "600" }],
+        "ethiopic-md": ["14px", { lineHeight: "22px", fontWeight: "500" }]
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-muted text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- MOBILE TOP BAR -->
+  <header class="sticky top-0 z-30 h-14 bg-surface border-b border-outline px-4 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Open navigation drawer" class="p-2 rounded-lg border border-outline text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+      <span class="font-title text-title-md text-on-surface truncate">Global Shell</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="../cms-notifications-mobile/CmsNotificationsMobile.html" aria-label="Search CMS" class="p-2 rounded-lg border border-outline text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
+      </a>
+      <a href="../cms-notifications-mobile/CmsNotificationsMobile.html" aria-label="Notifications" class="relative p-2 rounded-lg border border-outline text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+      </a>
+      <span class="w-8 h-8 rounded-full bg-sidebar text-on-sidebar flex items-center justify-center font-label text-label-sm">AY</span>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OVER DRAWER (#102B21) -->
+  <nav id="mobile-drawer" class="bg-sidebar text-on-sidebar px-4 py-4 flex flex-col gap-3 border-b border-outline/20" aria-label="Mobile CMS Drawer">
+    <div class="flex items-center justify-between pb-2 border-b border-on-sidebar/10">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">MY</span>
+        <span class="font-title text-title-md">Moges Yimer CMS</span>
+      </div>
+      <div class="flex border border-on-sidebar/20 rounded-lg overflow-hidden">
+        <button type="button" class="px-2 py-0.5 bg-primary text-on-primary font-label text-label-sm">EN</button>
+        <button type="button" class="px-2 py-0.5 font-ethiopic text-label-sm text-on-sidebar-muted">አማ</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-1.5">
+      <a href="../cms-dashboard-mobile/CmsDashboardMobile.html" class="px-3 py-2 rounded-lg text-on-sidebar-muted bg-sidebar-hover font-label text-body-sm">Dashboard</a>
+      <a href="CmsLayoutMobile.html" class="px-3 py-2 rounded-lg bg-primary text-on-primary font-label text-body-sm font-medium">Global Shell</a>
+      <a href="../cms-pages/CmsPages.html" class="px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover font-label text-body-sm">Pages</a>
+      <a href="../cms-notifications-mobile/CmsNotificationsMobile.html" class="px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover font-label text-body-sm">Notifications</a>
+    </div>
+  </nav>
+
+  <!-- MOBILE WORKSPACE CONTENT -->
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <div>
+      <h1 class="font-headline text-headline-lg text-on-surface">Responsive Admin Shell</h1>
+      <p class="font-body text-body-sm text-secondary-text">390px mobile layout with drawer navigation and action sheet.</p>
+    </div>
+
+    <div class="bg-surface border border-outline rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="font-title text-title-md text-on-surface">Quick Create Sheet</span>
+        <span class="px-2 py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm">Active</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="../cms-page-builder/CmsPageBuilder.html" class="p-3 rounded-lg bg-surface-muted border border-outline font-label text-body-sm text-on-surface">New Page</a>
+        <a href="#" class="p-3 rounded-lg bg-surface-muted border border-outline font-label text-body-sm text-on-surface">New Lot</a>
+      </div>
+    </div>
+
+    <div class="bg-surface border border-outline rounded-xl p-4 flex flex-col gap-2">
+      <span class="font-label text-label-sm uppercase text-secondary-text">Validation &amp; Confirmation</span>
+      <div class="p-3 rounded-lg bg-error-soft text-red-700 font-body text-body-sm">Missing Amharic title in draft section.</div>
+      <div class="p-3 rounded-lg bg-primary-soft text-primary-text font-body text-body-sm">Changes synced to staging preview.</div>
+    </div>
+  </main>
+
+
+</body></html>

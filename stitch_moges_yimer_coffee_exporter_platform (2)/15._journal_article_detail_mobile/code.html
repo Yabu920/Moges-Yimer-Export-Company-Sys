@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harvest Report Detail (Mobile) — Moges Yimer Coffee Exporter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B21',
+        'pure-white': '#FFFFFF',
+        'warm-ivory': '#F7F4EC',
+        'muted-gold': '#C4A477',
+        'deep-charcoal': '#202B25',
+        'sage-green': '#708773',
+        'primary': '#102B21',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B352B',
+        'on-primary-container': '#CBEADA',
+        'secondary': '#C4A477',
+        'on-secondary': '#281800',
+        'secondary-text': '#745A33',
+        'tertiary': '#708773',
+        'on-tertiary': '#0A1D10',
+        'surface': '#FFFFFF',
+        'on-surface': '#202B25',
+        'surface-ivory': '#F7F4EC',
+        'on-surface-ivory': '#202B25',
+        'surface-container-low': '#F7F4EC',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E2D6',
+        'on-surface-variant': '#3E4943',
+        'outline': '#727974',
+        'outline-variant': '#D5D1C7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#203525',
+        'on-success': '#D9F8E8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'ethiopic': ['"Noto Sans Ethiopic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'ethiopic-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-50 bg-forest-green text-pure-white border-b border-pure-white/15">
+    <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-3">
+      <a href="../homepage-mobile/HomepageMobile.html" class="flex items-center gap-2.5">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-muted-gold">
+          <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25"></circle>
+          <path d="M14 5C10.5 9.5 10.5 18.5 14 23C17.5 18.5 17.5 9.5 14 5Z" stroke="currentColor" stroke-width="1.25"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md tracking-wide leading-none" data-design-text-token="title-md">MOGES YIMER</span>
+          <span class="font-label text-label-sm uppercase text-muted-gold" data-design-text-token="label-sm">Coffee Exporter</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="../bulk-rfq-mobile/BulkRFQMobile.html" class="px-3 py-1.5 rounded-sm bg-secondary text-on-secondary font-label text-label-sm uppercase" data-design-text-token="label-sm">Quote</a>
+        <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Open navigation menu" class="w-10 h-10 inline-flex items-center justify-center rounded-sm border border-pure-white/25 text-pure-white">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="hidden bg-forest-green border-t border-pure-white/15 px-page-margin-mobile py-6 flex flex-col gap-4" aria-label="Mobile navigation">
+      <div class="flex items-center justify-between border-b border-pure-white/15 pb-3">
+        <span class="font-label text-label-sm uppercase text-muted-gold">Language</span>
+        <div class="flex border border-pure-white/25 rounded-sm overflow-hidden">
+          <button type="button" class="px-3 py-1 font-label text-label-sm bg-muted-gold text-on-secondary">EN</button>
+          <button type="button" class="px-3 py-1 font-ethiopic text-label-sm text-pure-white">አማ</button>
+        </div>
+      </div>
+      <a href="../homepage-mobile/HomepageMobile.html" class="font-label text-label-lg text-pure-white">Home</a>
+      <a href="../journal-mobile/JournalMobile.html" class="font-label text-label-lg text-muted-gold">Journal</a>
+      <a href="../buyer-center-mobile/BuyerCenterMobile.html" class="font-label text-label-lg text-pure-white">Buyer Center</a>
+      <a href="../contact-mobile/ContactMobile.html" class="font-label text-label-lg text-pure-white">Contact Us</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <article class="px-page-margin-mobile py-7 flex flex-col gap-5">
+      <nav aria-label="Breadcrumb" class="font-label text-label-sm text-on-surface-variant flex items-center gap-1.5">
+        <a href="../journal-mobile/JournalMobile.html">Journal</a><span>/</span><span class="text-primary font-semibold">Harvest Report</span>
+      </nav>
+      <span class="font-label text-label-sm uppercase text-secondary-text">Harvest Report · [Editable: Date]</span>
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Southwestern Harvest &amp; Drying Notes</h1>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhq5vizhBKbGyE9ToFCkZC1ljgyAhcnAOAZX0TfEWr1nnAMhANwpLqd-tQojiUSlfWHl3REFWPeGT7glg7BBNwdsm5GoS2M4sNJmbWxHM7fQ_Z8sbsoeTSfh0HxKS5tRzFV6PMqmbQcSYAAEjbfA0qBaXqWJ3MDEomkpLEdXGwilY0--35fIQDXdl9G8L1iNpXzYx8gO08I6n2aETk0LSi6E0IAmkuxsgLzW1g2Igvdofr0GBROl6fbmVNTUKq1g" alt="Raised bed drying in Ethiopia" class="w-full aspect-[4/3] object-cover rounded-sm border border-outline-variant">
+      <p class="font-body text-body-md text-on-surface">
+        Across our southwestern highland farm, selective red-cherry passes ensured uniform ripeness before fermentation and raised-bed drying.
+      </p>
+      <h2 class="font-headline text-headline-sm text-on-surface">Controlled Drying Curves</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">
+        Parchment is turned regularly under breathable shade mesh until moisture stabilizes between 10.5% and 11.5% prior to Addis Ababa lab evaluation.
+      </p>
+      <div class="bg-surface-ivory border border-outline-variant rounded-sm p-4 flex flex-col gap-3">
+        <span class="font-label text-label-sm uppercase text-secondary-text">Cup This Harvest</span>
+        <a href="../request-sample-mobile/RequestSampleMobile.html" class="w-full text-center py-3 rounded-sm bg-primary text-on-primary font-label text-label-md">Request a Sample</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-forest-green text-pure-white py-10 px-page-margin-mobile flex flex-col gap-4 border-t border-pure-white/15">
+    <span class="font-headline text-headline-sm text-pure-white">Moges Yimer Coffee Exporter</span>
+    <p class="font-body text-body-sm text-muted-gold">[Editable: Addis Ababa Office · export@mogesyimercoffee.com]</p>
+    <p class="font-body text-body-sm text-on-primary-container border-t border-pure-white/15 pt-4">© 2026 Moges Yimer Coffee Exporter.</p>
+  </footer>
+
+
+</body></html>

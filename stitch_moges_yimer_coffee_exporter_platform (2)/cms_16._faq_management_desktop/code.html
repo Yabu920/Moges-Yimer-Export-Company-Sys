@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Management — Moges Yimer CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#16865D",
+        "on-primary": "#FFFFFF",
+        "primary-hover": "#126E4C",
+        "primary-soft": "#E8F5EF",
+        "primary-text": "#0F6646",
+        sidebar: "#102B21",
+        "sidebar-hover": "#193D30",
+        "sidebar-active": "#16865D",
+        "on-sidebar": "#FFFFFF",
+        "on-sidebar-muted": "#A7C4B8",
+        surface: "#FFFFFF",
+        "surface-muted": "#F5F7FA",
+        "surface-subtle": "#EDF1F5",
+        "on-surface": "#17212B",
+        "secondary-text": "#475569",
+        outline: "#E2E8F0",
+        "outline-strong": "#CBD5E1",
+        info: "#2563EB",
+        "info-soft": "#EFF6FF",
+        warning: "#D97706",
+        "warning-text": "#B45309",
+        "warning-soft": "#FFFBEB",
+        error: "#DC2626",
+        "error-soft": "#FEF2F2"
+      },
+      fontFamily: {
+        display: ["Inter", "Manrope", "sans-serif"],
+        headline: ["Inter", "Manrope", "sans-serif"],
+        title: ["Inter", "Manrope", "sans-serif"],
+        body: ["Inter", "Manrope", "sans-serif"],
+        label: ["Inter", "Manrope", "sans-serif"],
+        ethiopic: ["Noto Sans Ethiopic", "sans-serif"]
+      },
+      fontSize: {
+        "display-md": ["28px", { lineHeight: "36px", letterSpacing: "-0.4px", fontWeight: "600" }],
+        "headline-lg": ["22px", { lineHeight: "30px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-md": ["18px", { lineHeight: "26px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "title-md": ["15px", { lineHeight: "22px", fontWeight: "600" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.2px", fontWeight: "600" }],
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.5px", fontWeight: "600" }],
+        "ethiopic-md": ["14px", { lineHeight: "22px", fontWeight: "500" }]
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-muted text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- SHARED CMS SIDEBAR (#102B21) -->
+  <aside class="hidden lg:flex w-64 shrink-0 bg-sidebar text-on-sidebar flex-col border-r border-outline/10 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 px-5 flex items-center border-b border-on-sidebar/10">
+      <a href="../cms-dashboard/CmsDashboard.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label text-label-md">MY</span>
+        <div>
+          <span class="font-title text-title-md block leading-none">Moges Yimer</span>
+          <span class="font-label text-label-sm text-on-sidebar-muted">CMS Admin</span>
+        </div>
+      </a>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-5" aria-label="CMS Sidebar Navigation">
+      <div>
+        <span class="px-3 font-label text-label-sm uppercase text-on-sidebar-muted">Workspace</span>
+        <div class="mt-1.5 flex flex-col gap-0.5">
+          <a href="../cms-dashboard/CmsDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="../cms-notifications/CmsNotifications.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span><span>Notifications</span></a>
+        </div>
+      </div>
+      <div>
+        <span class="px-3 font-label text-label-sm uppercase text-on-sidebar-muted">Website Content</span>
+        <div class="mt-1.5 flex flex-col gap-0.5">
+          <a href="../cms-pages/CmsPages.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">article</span><span>Pages &amp; Sections</span></a>
+          <a href="../cms-journal/CmsJournal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">newspaper</span><span>Journal &amp; News</span></a>
+          <a href="CmsFaqs.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-primary text-on-primary font-label text-body-sm font-medium"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">help</span><span>FAQs</span></a>
+        </div>
+      </div>
+      <div>
+        <span class="px-3 font-label text-label-sm uppercase text-on-sidebar-muted">Resources &amp; Admin</span>
+        <div class="mt-1.5 flex flex-col gap-0.5">
+          <a href="../cms-media/CmsMedia.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">perm_media</span><span>Media Library</span></a>
+          <a href="../cms-translations/CmsTranslations.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">translate</span><span>Translations</span></a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-secondary-text">
+        <span>Website Content</span><span>/</span><span class="font-medium text-on-surface">FAQ Management</span>
+      </nav>
+      <button type="button" onclick="document.getElementById(&#39;faq-editor&#39;).scrollIntoView()" class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-label text-body-sm font-medium whitespace-nowrap shrink-0">+ Add FAQ</button>
+    </header>
+
+    <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-display text-display-md text-on-surface">FAQ Management</h1>
+          <p class="font-body text-body-sm text-secondary-text">Organize buyer questions by category, reorder display priority, and maintain EN/አማ answers.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-md whitespace-nowrap">Export &amp; Logistics</button>
+          <button type="button" class="px-3 py-1.5 rounded-lg bg-surface border border-outline text-secondary-text font-label text-label-md whitespace-nowrap">Samples &amp; Quality</button>
+          <button type="button" class="px-3 py-1.5 rounded-lg bg-surface border border-outline text-secondary-text font-label text-label-md whitespace-nowrap">Payment &amp; Terms</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- REORDERABLE FAQ LIST -->
+        <section class="lg:col-span-7 bg-surface border border-outline rounded-xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline pb-3">
+            <h2 class="font-headline text-headline-md text-on-surface">Published Questions (3)</h2>
+            <span class="font-label text-label-sm text-secondary-text">Ordered by display index</span>
+          </div>
+
+          <div class="p-4 rounded-xl border border-outline bg-surface-muted flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-secondary-text mt-0.5" aria-hidden="true">drag_indicator</span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">What is the minimum order quantity for bulk export?</h3>
+                <p class="font-body text-body-sm text-secondary-text mt-1">Standard FCL shipments start at 1× 20ft container (approx. 320 bags × 60 kg), with LCL consolidation available on request.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm">Visible</span>
+              <button type="button" class="font-label text-label-md text-primary-text hover:underline">Edit</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-outline bg-surface flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-secondary-text mt-0.5" aria-hidden="true">drag_indicator</span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">How are green coffee samples dispatched?</h3>
+                <p class="font-body text-body-sm text-secondary-text mt-1">Pre-shipment and offer samples (300g–500g) are dispatched via international courier within 3–5 business days.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm">Visible</span>
+              <button type="button" class="font-label text-label-md text-primary-text hover:underline">Edit</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-outline bg-surface flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-secondary-text mt-0.5" aria-hidden="true">drag_indicator</span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">Which Incoterms do you support?</h3>
+                <p class="font-body text-body-sm text-secondary-text mt-1">FOB Djibouti is our standard export term; CIF and CFR quotes are available upon port specification.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm">Hidden</span>
+              <button type="button" class="font-label text-label-md text-primary-text hover:underline">Edit</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CREATE / EDIT FAQ FORM -->
+        <aside id="faq-editor" class="lg:col-span-5 bg-surface border border-outline rounded-xl p-5 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface">Edit FAQ Entry</h2>
+          <div>
+            <label for="faq-cat" class="block font-label text-label-md text-on-surface mb-1">Category</label>
+            <select id="faq-cat" class="w-full rounded-lg border-outline bg-surface font-body text-body-sm">
+              <option>Export &amp; Logistics</option>
+              <option>Samples &amp; Quality</option>
+              <option>Payment &amp; Terms</option>
+            </select>
+          </div>
+          <div>
+            <label for="faq-q-en" class="block font-label text-label-md text-on-surface mb-1">Question (English)</label>
+            <input id="faq-q-en" type="text" value="What is the minimum order quantity for bulk export?" class="w-full rounded-lg border-outline bg-surface font-body text-body-sm">
+          </div>
+          <div>
+            <label for="faq-a-en" class="block font-label text-label-md text-on-surface mb-1">Answer (English)</label>
+            <textarea id="faq-a-en" rows="3" class="w-full rounded-lg border-outline bg-surface font-body text-body-sm">Standard FCL shipments start at 1× 20ft container (approx. 320 bags × 60 kg).</textarea>
+          </div>
+          <div>
+            <label for="faq-q-am" class="block font-label text-label-md text-on-surface mb-1">Question (Amharic · አማርኛ)</label>
+            <input id="faq-q-am" type="text" value="ለጅምላ ኤክስፖርት ዝቅተኛው የትዕዛዝ መጠን ስንት ነው?" class="w-full rounded-lg border-outline bg-surface font-ethiopic text-ethiopic-md">
+          </div>
+          <label class="flex items-center justify-between p-3 rounded-lg bg-surface-muted border border-outline">
+            <span class="font-body text-body-sm font-medium">Show on public FAQ page</span>
+            <input type="checkbox" checked class="rounded border-outline text-primary">
+          </label>
+          <div class="flex gap-2 pt-2 border-t border-outline">
+            <button type="button" onclick="document.getElementById(&#39;faq-saved&#39;).classList.remove(&#39;hidden&#39;)" class="flex-1 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-label text-body-sm font-medium">Save FAQ</button>
+            <button type="button" class="px-3 py-2 rounded-lg border border-error text-red-700 font-label text-body-sm font-medium">Delete</button>
+          </div>
+          <div id="faq-saved" class="hidden p-2.5 rounded-lg bg-primary-soft text-primary-text font-body text-body-sm">FAQ saved and synced to public website.</div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Export RFQ (Mobile) — Moges Yimer Coffee Exporter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B21',
+        'pure-white': '#FFFFFF',
+        'warm-ivory': '#F7F4EC',
+        'muted-gold': '#C4A477',
+        'deep-charcoal': '#202B25',
+        'sage-green': '#708773',
+        'primary': '#102B21',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B352B',
+        'on-primary-container': '#CBEADA',
+        'secondary': '#C4A477',
+        'on-secondary': '#281800',
+        'secondary-text': '#745A33',
+        'tertiary': '#708773',
+        'on-tertiary': '#0A1D10',
+        'surface': '#FFFFFF',
+        'on-surface': '#202B25',
+        'surface-ivory': '#F7F4EC',
+        'on-surface-ivory': '#202B25',
+        'surface-container-low': '#F7F4EC',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E2D6',
+        'on-surface-variant': '#3E4943',
+        'outline': '#727974',
+        'outline-variant': '#D5D1C7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#203525',
+        'on-success': '#D9F8E8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'ethiopic': ['"Noto Sans Ethiopic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'ethiopic-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-ivory text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- MOBILE HEADER -->
+  <header class="sticky top-0 z-50 bg-forest-green text-pure-white border-b border-pure-white/15">
+    <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-3">
+      <a href="../homepage-mobile/HomepageMobile.html" class="flex items-center gap-2.5">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-muted-gold">
+          <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25"></circle>
+          <path d="M14 5C10.5 9.5 10.5 18.5 14 23C17.5 18.5 17.5 9.5 14 5Z" stroke="currentColor" stroke-width="1.25"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md tracking-wide leading-none" data-design-text-token="title-md">MOGES YIMER</span>
+          <span class="font-label text-label-sm uppercase text-muted-gold" data-design-text-token="label-sm">Coffee Exporter</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="BulkRFQMobile.html" class="px-3 py-1.5 rounded-sm bg-secondary text-on-secondary font-label text-label-sm uppercase" data-design-text-token="label-sm">Quote</a>
+        <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Open navigation menu" class="w-10 h-10 inline-flex items-center justify-center rounded-sm border border-pure-white/25 text-pure-white">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="hidden bg-forest-green border-t border-pure-white/15 px-page-margin-mobile py-6 flex flex-col gap-4" aria-label="Mobile navigation">
+      <div class="flex items-center justify-between border-b border-pure-white/15 pb-3">
+        <span class="font-label text-label-sm uppercase text-muted-gold">Language</span>
+        <div class="flex border border-pure-white/25 rounded-sm overflow-hidden">
+          <button type="button" class="px-3 py-1 font-label text-label-sm bg-muted-gold text-on-secondary">EN</button>
+          <button type="button" class="px-3 py-1 font-ethiopic text-label-sm text-pure-white">አማ</button>
+        </div>
+      </div>
+      <a href="../homepage-mobile/HomepageMobile.html" class="font-label text-label-lg text-pure-white">Home</a>
+      <a href="../product-catalog-mobile/ProductCatalogMobile.html" class="font-label text-label-lg text-pure-white">Our Coffee (Catalog)</a>
+      <a href="../buyer-center-mobile/BuyerCenterMobile.html" class="font-label text-label-lg text-pure-white">Buyer Center</a>
+      <a href="../request-sample-mobile/RequestSampleMobile.html" class="font-label text-label-lg text-pure-white">Request a Sample</a>
+      <a href="BulkRFQMobile.html" class="font-label text-label-lg text-muted-gold">Bulk Export RFQ</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 px-page-margin-mobile py-6 flex flex-col gap-5">
+    <!-- HEADER -->
+    <div class="flex flex-col gap-2">
+      <nav aria-label="Breadcrumb" class="font-label text-label-sm text-on-surface-variant flex items-center gap-1.5">
+        <a href="../buyer-center-mobile/BuyerCenterMobile.html">Buyer Center</a><span>/</span><span class="text-primary font-semibold">Bulk RFQ</span>
+      </nav>
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Bulk Export RFQ</h1>
+    </div>
+
+    <!-- COLLAPSIBLE INQUIRY BASKET -->
+    <details class="bg-surface border border-outline-variant rounded-sm p-4" open>
+      <summary class="flex items-center justify-between cursor-pointer font-label text-label-lg text-on-surface">
+        <span>Inquiry Basket (<span id="m-basket-count" class="tabular-nums">2</span> lots)</span>
+        <span id="m-basket-mt" class="text-primary tabular-nums">19.20 MT</span>
+      </summary>
+      <div id="m-basket-items" class="mt-3 flex flex-col gap-2.5"></div>
+    </details>
+
+    <!-- STEP PROGRESS -->
+    <div class="grid grid-cols-4 gap-1.5" aria-label="Mobile RFQ Steps">
+      <button type="button" onclick="mGoToStep(1)" id="m-pill-1" class="py-2 rounded-sm border border-primary bg-surface font-label text-label-sm text-primary">1. Lots</button>
+      <button type="button" onclick="mGoToStep(2)" id="m-pill-2" class="py-2 rounded-sm border border-outline-variant bg-surface font-label text-label-sm text-on-surface-variant">2. Terms</button>
+      <button type="button" onclick="mGoToStep(3)" id="m-pill-3" class="py-2 rounded-sm border border-outline-variant bg-surface font-label text-label-sm text-on-surface-variant">3. Buyer</button>
+      <button type="button" onclick="mGoToStep(4)" id="m-pill-4" class="py-2 rounded-sm border border-outline-variant bg-surface font-label text-label-sm text-on-surface-variant">4. Review</button>
+    </div>
+
+    <!-- WIZARD CARD -->
+    <div class="bg-surface border border-outline-variant rounded-sm p-5">
+      <!-- STEP 1 -->
+      <div id="m-step-1" class="flex flex-col gap-4">
+        <h2 class="font-headline text-headline-sm text-on-surface">Select Green Coffee Lots</h2>
+        <div class="flex flex-col gap-3">
+          <div class="p-3 bg-surface-ivory border border-outline-variant rounded-sm flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-text">Washed · G1</span>
+              <p class="font-body text-body-sm font-semibold text-on-surface">Yirgacheffe Kochere</p>
+            </div>
+            <button type="button" onclick="mAddLot(&#39;Yirgacheffe Kochere (Washed G1)&#39;, 160)" class="px-3 py-1.5 rounded-sm border border-primary text-primary font-label text-label-sm">+ Add</button>
+          </div>
+          <div class="p-3 bg-surface-ivory border border-outline-variant rounded-sm flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-text">Natural · G1</span>
+              <p class="font-body text-body-sm font-semibold text-on-surface">Guji Hambela</p>
+            </div>
+            <button type="button" onclick="mAddLot(&#39;Guji Hambela (Natural G1)&#39;, 160)" class="px-3 py-1.5 rounded-sm border border-primary text-primary font-label text-label-sm">+ Add</button>
+          </div>
+          <div class="p-3 bg-surface-ivory border border-outline-variant rounded-sm flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-text">Washed · G2</span>
+              <p class="font-body text-body-sm font-semibold text-on-surface">Sidama Bensa</p>
+            </div>
+            <button type="button" onclick="mAddLot(&#39;Sidama Bensa (Washed G2)&#39;, 320)" class="px-3 py-1.5 rounded-sm border border-primary text-primary font-label text-label-sm">+ Add</button>
+          </div>
+        </div>
+        <button type="button" onclick="mGoToStep(2)" class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg">Continue to Terms</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="m-step-2" class="hidden flex-col gap-4">
+        <h2 class="font-headline text-headline-sm text-on-surface">Volume &amp; Incoterms</h2>
+        <div>
+          <label for="m-mode" class="block font-label text-label-sm text-on-surface mb-1">Shipment Mode</label>
+          <select id="m-mode" class="w-full rounded-sm border-outline-variant bg-surface font-body text-body-sm">
+            <option>1x 20ft FCL (~19.2 MT)</option>
+            <option>LCL Palletized</option>
+            <option>Air Cargo</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-pack" class="block font-label text-label-sm text-on-surface mb-1">Packaging</label>
+          <select id="m-pack" class="w-full rounded-sm border-outline-variant bg-surface font-body text-body-sm">
+            <option>60kg Jute + Hermetic Liner</option>
+            <option>30kg Vacuum / Carton [Editable: MOQ]</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-term" class="block font-label text-label-sm text-on-surface mb-1">Incoterm</label>
+          <select id="m-term" class="w-full rounded-sm border-outline-variant bg-surface font-body text-body-sm">
+            <option>FOB Djibouti</option>
+            <option>CIF Destination Port</option>
+            <option>EXW Addis Ababa</option>
+          </select>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="mGoToStep(1)" class="w-1/3 py-3 rounded-sm border border-outline font-label text-label-md">Back</button>
+          <button type="button" onclick="mGoToStep(3)" class="w-2/3 py-3 rounded-sm bg-primary text-on-primary font-label text-label-md">Next: Buyer Info</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="m-step-3" class="hidden flex-col gap-4">
+        <h2 class="font-headline text-headline-sm text-on-surface">Buyer &amp; Destination</h2>
+        <div>
+          <label for="m-company" class="block font-label text-label-sm text-on-surface mb-1">Company Name</label>
+          <input id="m-company" type="text" placeholder="Nordic Roast AB" class="w-full rounded-sm border-outline-variant bg-surface font-body text-body-sm">
+        </div>
+        <div>
+          <label for="m-email" class="block font-label text-label-sm text-on-surface mb-1">Business Email</label>
+          <input id="m-email" type="email" placeholder="sourcing@roastery.com" class="w-full rounded-sm border-outline-variant bg-surface font-body text-body-sm">
+        </div>
+        <div>
+          <label for="m-port" class="block font-label text-label-sm text-on-surface mb-1">Destination Port</label>
+          <input id="m-port" type="text" placeholder="Hamburg, Germany" class="w-full rounded-sm border-outline-variant bg-surface font-body text-body-sm">
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="mGoToStep(2)" class="w-1/3 py-3 rounded-sm border border-outline font-label text-label-md">Back</button>
+          <button type="button" onclick="mGoToStep(4)" class="w-2/3 py-3 rounded-sm bg-primary text-on-primary font-label text-label-md">Review RFQ</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div id="m-step-4" class="hidden flex-col gap-4">
+        <div id="m-review-box" class="flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-on-surface">Review &amp; Submit</h2>
+          <p class="font-body text-body-sm text-on-surface-variant bg-surface-ivory p-3 rounded-sm border border-outline-variant">
+            Your selected lots and logistics preferences are ready to send to our Addis Ababa export desk.
+          </p>
+          <div class="flex gap-2">
+            <button type="button" onclick="mGoToStep(3)" class="w-1/3 py-3 rounded-sm border border-outline font-label text-label-md">Edit</button>
+            <button type="button" onclick="mSubmitRFQ()" class="w-2/3 py-3 rounded-sm bg-primary text-on-primary font-label text-label-md">Submit RFQ</button>
+          </div>
+        </div>
+        <div id="m-confirm-box" class="hidden flex-col gap-3 bg-surface-ivory border border-primary rounded-sm p-4">
+          <span class="font-label text-label-sm uppercase text-secondary-text">Quotation Logged</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">RFQ-MY-2026-[Editable]</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Our export team will reply within [Editable: 24–48 Business Hours].</p>
+          <a href="../product-catalog-mobile/ProductCatalogMobile.html" class="w-full text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-md">Back to Catalog</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-forest-green text-pure-white py-10 px-page-margin-mobile flex flex-col gap-4 border-t border-pure-white/15">
+    <span class="font-headline text-headline-sm text-pure-white">Moges Yimer Coffee Exporter</span>
+    <p class="font-body text-body-sm text-muted-gold">[Editable: Addis Ababa Office · export@mogesyimercoffee.com]</p>
+    <p class="font-body text-body-sm text-on-primary-container border-t border-pure-white/15 pt-4">© 2026 Moges Yimer Coffee Exporter.</p>
+  </footer>
+
+  <script>
+    var mBasket = [
+      { name: 'Yirgacheffe Kochere (Washed G1)', bags: 160 },
+      { name: 'Guji Hambela (Natural G1)', bags: 160 }
+    ];
+
+    function mRenderBasket() {
+      var el = document.getElementById('m-basket-items');
+      el.innerHTML = '';
+      var totalBags = 0;
+      mBasket.forEach(function (item, idx) {
+        totalBags += item.bags;
+        var row = document.createElement('div');
+        row.className = 'p-2.5 bg-surface-ivory border border-outline-variant rounded-sm flex items-center justify-between gap-2';
+        row.innerHTML =
+          '<div><p class="font-body text-body-sm font-semibold text-on-surface">' + item.name + '</p>' +
+          '<span class="font-body text-body-sm text-on-surface-variant tabular-nums">' + item.bags + ' bags (' + (item.bags * 0.06).toFixed(2) + ' MT)</span></div>' +
+          '<button type="button" onclick="mRemoveLot(' + idx + ')" class="font-label text-label-sm text-error">Remove</button>';
+        el.appendChild(row);
+      });
+      document.getElementById('m-basket-count').textContent = mBasket.length;
+      document.getElementById('m-basket-mt').textContent = (totalBags * 0.06).toFixed(2) + ' MT';
+    }
+
+    function mAddLot(name, bags) {
+      var found = mBasket.find(function (b) { return b.name === name; });
+      if (found) { found.bags += bags; } else { mBasket.push({ name: name, bags: bags }); }
+      mRenderBasket();
+    }
+
+    function mRemoveLot(idx) {
+      mBasket.splice(idx, 1);
+      mRenderBasket();
+    }
+
+    function mGoToStep(step) {
+      [1, 2, 3, 4].forEach(function (n) {
+        var panel = document.getElementById('m-step-' + n);
+        var pill = document.getElementById('m-pill-' + n);
+        if (n === step) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+          pill.classList.remove('border-outline-variant', 'text-on-surface-variant');
+          pill.classList.add('border-primary', 'text-primary');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+          pill.classList.remove('border-primary', 'text-primary');
+          pill.classList.add('border-outline-variant', 'text-on-surface-variant');
+        }
+      });
+    }
+
+    function mSubmitRFQ() {
+      document.getElementById('m-review-box').classList.add('hidden');
+      document.getElementById('m-confirm-box').classList.remove('hidden');
+      document.getElementById('m-confirm-box').classList.add('flex');
+    }
+
+    mRenderBasket();
+  </script>
+
+
+</body></html>

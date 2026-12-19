@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Inquiries — Moges Yimer CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#16865D",
+        "on-primary": "#FFFFFF",
+        "primary-hover": "#126E4C",
+        "primary-soft": "#E8F5EF",
+        "primary-text": "#0F6646",
+        sidebar: "#102B21",
+        "sidebar-hover": "#193D30",
+        "sidebar-active": "#16865D",
+        "on-sidebar": "#FFFFFF",
+        "on-sidebar-muted": "#A7C4B8",
+        surface: "#FFFFFF",
+        "surface-muted": "#F5F7FA",
+        "surface-subtle": "#EDF1F5",
+        "on-surface": "#17212B",
+        "secondary-text": "#475569",
+        outline: "#E2E8F0",
+        "outline-strong": "#CBD5E1",
+        info: "#2563EB",
+        "info-soft": "#EFF6FF",
+        warning: "#D97706",
+        "warning-text": "#B45309",
+        "warning-soft": "#FFFBEB",
+        error: "#DC2626",
+        "error-soft": "#FEF2F2"
+      },
+      fontFamily: {
+        display: ["Inter", "Manrope", "sans-serif"],
+        headline: ["Inter", "Manrope", "sans-serif"],
+        title: ["Inter", "Manrope", "sans-serif"],
+        body: ["Inter", "Manrope", "sans-serif"],
+        label: ["Inter", "Manrope", "sans-serif"],
+        ethiopic: ["Noto Sans Ethiopic", "sans-serif"]
+      },
+      fontSize: {
+        "display-md": ["28px", { lineHeight: "36px", letterSpacing: "-0.4px", fontWeight: "600" }],
+        "headline-lg": ["22px", { lineHeight: "30px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-md": ["18px", { lineHeight: "26px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "title-md": ["15px", { lineHeight: "22px", fontWeight: "600" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.2px", fontWeight: "600" }],
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.5px", fontWeight: "600" }],
+        "ethiopic-md": ["14px", { lineHeight: "22px", fontWeight: "500" }]
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-muted text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- SHARED CMS SIDEBAR (#102B21) -->
+  <aside class="hidden lg:flex w-64 shrink-0 bg-sidebar text-on-sidebar flex-col border-r border-outline/10 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 px-5 flex items-center border-b border-on-sidebar/10">
+      <a href="../cms-dashboard/CmsDashboard.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label text-label-md">MY</span>
+        <div>
+          <span class="font-title text-title-md block leading-none">Moges Yimer</span>
+          <span class="font-label text-label-sm text-on-sidebar-muted">CMS Admin</span>
+        </div>
+      </a>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-5" aria-label="CMS Sidebar Navigation">
+      <div>
+        <span class="px-3 font-label text-label-sm uppercase text-on-sidebar-muted">Workspace</span>
+        <div class="mt-1.5 flex flex-col gap-0.5">
+          <a href="../cms-dashboard/CmsDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="../cms-notifications/CmsNotifications.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span><span>Notifications</span></a>
+        </div>
+      </div>
+      <div>
+        <span class="px-3 font-label text-label-sm uppercase text-on-sidebar-muted">Sales &amp; Buyer Desk</span>
+        <div class="mt-1.5 flex flex-col gap-0.5">
+          <a href="../cms-samples/CmsSamples.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">science</span><span>Sample Requests</span></a>
+          <a href="../cms-rfqs/CmsRfqs.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">request_quote</span><span>Bulk Export RFQ</span></a>
+          <a href="CmsInquiries.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-primary text-on-primary font-label text-body-sm font-medium"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span><span>Contact Inquiries</span></a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-secondary-text">
+        <span>Sales &amp; Buyer Desk</span><span>/</span><span class="font-medium text-on-surface">Contact Inquiries</span>
+      </nav>
+      <button type="button" class="px-4 py-2 rounded-lg border border-outline bg-surface font-label text-body-sm font-medium text-on-surface whitespace-nowrap shrink-0">Export Inbox CSV</button>
+    </header>
+
+    <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-display text-display-md text-on-surface">Contact Inquiries</h1>
+          <p class="font-body text-body-sm text-secondary-text">Manage general buyer messages, origin visit requests, and trade partnership inquiries (Sample Data).</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Inquiry states">
+          <button type="button" onclick="showInqState(&#39;list&#39;, this)" class="inq-tab px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-md whitespace-nowrap shrink-0">Inbox &amp; Reply</button>
+          <button type="button" onclick="showInqState(&#39;validation&#39;, this)" class="inq-tab px-3 py-1.5 rounded-lg bg-surface border border-outline text-secondary-text font-label text-label-md whitespace-nowrap shrink-0">Validation</button>
+          <button type="button" onclick="showInqState(&#39;empty&#39;, this)" class="inq-tab px-3 py-1.5 rounded-lg bg-surface border border-outline text-secondary-text font-label text-label-md whitespace-nowrap shrink-0">Empty</button>
+        </div>
+      </div>
+
+      <div id="inq-list" class="inq-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section class="lg:col-span-7 bg-surface border border-outline rounded-xl overflow-hidden">
+          <div class="p-4 border-b border-outline flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-1.5">
+              <span class="px-3 py-1 rounded-full bg-primary-soft text-primary-text font-label text-label-md">All (3)</span>
+              <span class="px-3 py-1 rounded-full bg-surface-muted text-secondary-text font-label text-label-md">Unread (1)</span>
+              <span class="px-3 py-1 rounded-full bg-surface-muted text-secondary-text font-label text-label-md">Resolved (2)</span>
+            </div>
+            <input type="search" placeholder="Search sender or topic..." aria-label="Search inquiries" class="w-48 rounded-lg border-outline bg-surface-muted font-body text-body-sm">
+          </div>
+          <div class="divide-y divide-outline">
+            <div class="p-4 bg-primary-soft/20 flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-info-soft text-info font-label text-label-sm">Unread</span>
+                  <span class="font-label text-label-sm text-secondary-text">Origin Visit</span>
+                </div>
+                <h2 class="font-title text-title-md text-on-surface mt-1">Harvest Visit Request — January 2027</h2>
+                <p class="font-body text-body-sm text-secondary-text">Elena Rossi · Milan Specialty Roasters</p>
+              </div>
+              <span class="font-body text-body-sm text-secondary-text whitespace-nowrap">2h ago</span>
+            </div>
+            <div class="p-4 flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm">Replied</span>
+                  <span class="font-label text-label-sm text-secondary-text">Partnership</span>
+                </div>
+                <h2 class="font-title text-title-md text-on-surface mt-1">Direct Trade Documentation &amp; Traceability</h2>
+                <p class="font-body text-body-sm text-secondary-text">Marcus Weber · Berlin Coffee Imports</p>
+              </div>
+              <span class="font-body text-body-sm text-secondary-text whitespace-nowrap">Yesterday</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- INQUIRY DETAIL & REPLY -->
+        <aside class="lg:col-span-5 bg-surface border border-outline rounded-xl p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-outline pb-3">
+            <h2 class="font-headline text-headline-md text-on-surface">Elena Rossi</h2>
+            <span class="px-2 py-0.5 rounded-full bg-info-soft text-info font-label text-label-sm">Unread</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface bg-surface-muted p-3.5 rounded-lg border border-outline text-pretty">
+            Hello Moges Yimer team, our green buyer and head roaster will be in Addis Ababa in January and would like to schedule a cupping session and farm visit.
+          </p>
+          <div>
+            <label for="inq-assign" class="block font-label text-label-md text-on-surface mb-1">Assign to Staff</label>
+            <select id="inq-assign" class="w-full rounded-lg border-outline bg-surface font-body text-body-sm">
+              <option>Dawit Bekele (Sales Manager)</option>
+              <option>Abebe Yimer (Super Admin)</option>
+            </select>
+          </div>
+          <div>
+            <label for="inq-reply" class="block font-label text-label-md text-on-surface mb-1">Reply Message</label>
+            <textarea id="inq-reply" rows="3" placeholder="Write response to buyer..." class="w-full rounded-lg border-outline bg-surface font-body text-body-sm"></textarea>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="document.getElementById(&#39;inq-toast&#39;).classList.remove(&#39;hidden&#39;)" class="flex-1 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-label text-body-sm font-medium">Send Reply</button>
+            <button type="button" class="px-3 py-2 rounded-lg border border-outline font-label text-body-sm font-medium">Resolve</button>
+          </div>
+          <div id="inq-toast" class="hidden p-2.5 rounded-lg bg-primary-soft text-primary-text font-body text-body-sm">Reply sent and inquiry marked as Replied.</div>
+        </aside>
+      </div>
+
+      <div id="inq-validation" class="inq-panel hidden bg-surface border border-outline rounded-xl p-6">
+        <div class="p-4 rounded-lg bg-error-soft border border-error/30 text-red-700 font-body text-body-sm">
+          Cannot send reply: Response message cannot be empty.
+        </div>
+      </div>
+
+      <div id="inq-empty" class="inq-panel hidden bg-surface border border-outline rounded-xl p-10 flex-col items-center text-center gap-3">
+        <span class="w-12 h-12 rounded-full bg-surface-muted border border-outline flex items-center justify-center text-secondary-text">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">mail</span>
+        </span>
+        <h2 class="font-headline text-headline-md text-on-surface">Inbox zero</h2>
+        <p class="font-body text-body-sm text-secondary-text">All buyer inquiries have been resolved or archived.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showInqState(id, btn) {
+      document.querySelectorAll('.inq-panel').forEach(function (p) { p.classList.add('hidden'); p.classList.remove('grid', 'flex'); });
+      var t = document.getElementById('inq-' + id);
+      t.classList.remove('hidden');
+      t.classList.add(id === 'list' ? 'grid' : 'flex');
+      document.querySelectorAll('.inq-tab').forEach(function (x) {
+        x.classList.remove('bg-primary', 'text-on-primary');
+        x.classList.add('bg-surface', 'border', 'border-outline', 'text-secondary-text');
+      });
+      btn.classList.remove('bg-surface', 'border', 'border-outline', 'text-secondary-text');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+  </script>
+
+
+</body></html>

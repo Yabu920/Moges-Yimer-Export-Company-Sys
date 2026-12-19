@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Origins — Moges Yimer Coffee Exporter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B21',
+        'pure-white': '#FFFFFF',
+        'warm-ivory': '#F7F4EC',
+        'muted-gold': '#C4A477',
+        'deep-charcoal': '#202B25',
+        'sage-green': '#708773',
+        'primary': '#102B21',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B352B',
+        'on-primary-container': '#CBEADA',
+        'secondary': '#C4A477',
+        'on-secondary': '#281800',
+        'secondary-text': '#745A33',
+        'tertiary': '#708773',
+        'on-tertiary': '#0A1D10',
+        'surface': '#FFFFFF',
+        'on-surface': '#202B25',
+        'surface-ivory': '#F7F4EC',
+        'on-surface-ivory': '#202B25',
+        'surface-container-low': '#F7F4EC',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E2D6',
+        'on-surface-variant': '#3E4943',
+        'outline': '#727974',
+        'outline-variant': '#D5D1C7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#203525',
+        'on-success': '#D9F8E8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'ethiopic': ['"Noto Sans Ethiopic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'ethiopic-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- GLOBAL HEADER -->
+  <header class="sticky top-0 z-50 bg-surface text-on-surface border-b border-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-10 xl:px-page-margin-desktop h-20 flex items-center justify-between gap-4">
+      <a href="../homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3 shrink-0">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary">
+          <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25"></circle>
+          <path d="M14 5C10.5 9.5 10.5 18.5 14 23C17.5 18.5 17.5 9.5 14 5Z" stroke="currentColor" stroke-width="1.25"></path>
+          <path d="M14 6.5C14 11 12.5 14 14 21.5" stroke="currentColor" stroke-width="1.25"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg tracking-wide leading-none text-primary whitespace-nowrap" data-design-text-token="title-lg">MOGES YIMER</span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-secondary-text whitespace-nowrap" data-design-text-token="label-sm">Coffee Exporter</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+        <a href="../homepage-desktop/HomepageDesktop.html" class="font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" aria-haspopup="true">
+            <span data-design-text-token="label-lg">Our Coffee</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="../product-catalog/ProductCatalog.html" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">All Green Coffee Lots</a>
+              <a href="../product-catalog/ProductCatalog.html#washed" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Washed Arabica</a>
+              <a href="../product-catalog/ProductCatalog.html#natural" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Natural Arabica</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg text-primary border-b-2 border-primary pb-0.5 whitespace-nowrap" aria-haspopup="true">
+            <span data-design-text-token="label-lg">Origins &amp; Farm</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="../about-us/AboutUs.html" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">About Us</a>
+              <a href="CoffeeOrigins.html" class="block px-4 py-2 font-body text-body-sm bg-surface-ivory text-primary font-semibold">Coffee Origins</a>
+              <a href="../our-farm/OurFarm.html" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Our Farm</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" aria-haspopup="true">
+            <span data-design-text-token="label-lg">Buyer Center</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="../homepage-desktop/HomepageDesktop.html#buyer-center" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Buyer Center Overview</a>
+              <a href="../request-sample/RequestSample.html" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Request a Sample</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="../homepage-desktop/HomepageDesktop.html#journal" class="font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Journal</a>
+        <a href="../homepage-desktop/HomepageDesktop.html#contact" class="font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:flex items-center border border-outline-variant rounded-sm overflow-hidden">
+          <button type="button" class="px-2.5 py-1.5 font-label text-label-sm bg-primary text-on-primary" data-design-text-token="label-sm">EN</button>
+          <button type="button" class="px-2.5 py-1.5 font-ethiopic text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">አማ</button>
+        </div>
+        <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Request a Quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. PAGE INTRO -->
+    <section class="bg-surface-ivory border-b border-outline-variant py-14">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-3">
+        <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-variant flex items-center gap-2">
+          <a href="../homepage-desktop/HomepageDesktop.html" class="hover:text-primary">Home</a><span>/</span><span class="text-primary">Coffee Origins</span>
+        </nav>
+        <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">Ethiopian Coffee Origins &amp; Terroirs</h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+          Explore the highland growing zones where our southwestern farm and partner washing stations source heirloom Arabica lots.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE ETHIOPIA ORIGIN MAP -->
+    <section class="bg-forest-green text-pure-white py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-6">
+          <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Interactive Origin Explorer</span>
+          <h2 class="font-headline text-headline-md text-pure-white" data-design-text-token="headline-md">Select a Growing Region</h2>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectOriginPage(&#39;southwest&#39;)" id="co-btn-southwest" class="px-3.5 py-2 rounded-sm bg-muted-gold text-on-secondary font-label text-label-md">Southwestern (Farm)</button>
+            <button type="button" onclick="selectOriginPage(&#39;yirgacheffe&#39;)" id="co-btn-yirgacheffe" class="px-3.5 py-2 rounded-sm border border-pure-white/30 text-pure-white hover:border-muted-gold font-label text-label-md">Yirgacheffe</button>
+            <button type="button" onclick="selectOriginPage(&#39;guji&#39;)" id="co-btn-guji" class="px-3.5 py-2 rounded-sm border border-pure-white/30 text-pure-white hover:border-muted-gold font-label text-label-md">Guji Zone</button>
+            <button type="button" onclick="selectOriginPage(&#39;sidama&#39;)" id="co-btn-sidama" class="px-3.5 py-2 rounded-sm border border-pure-white/30 text-pure-white hover:border-muted-gold font-label text-label-md">Sidama</button>
+          </div>
+          <div class="bg-primary-container border border-pure-white/20 rounded-sm p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4">
+              <h3 id="co-title" class="font-headline text-headline-sm text-muted-gold">Southwestern Ethiopia (Limu / Jimma / Kaffa)</h3>
+              <span id="co-alt" class="font-label text-label-sm uppercase text-on-primary-container tabular-nums">1,750–2,050 m</span>
+            </div>
+            <p id="co-desc" class="font-body text-body-sm text-on-primary-container">
+              Home to Moges Yimer’s heritage farm operations. Forest-shaded Arabica yielding balanced sweetness, warm spice, and sweet citrus. [Editable: Verified Farm District]
+            </p>
+            <p id="co-harvest" class="font-label text-label-sm uppercase text-muted-gold">Harvest Window: October – January</p>
+            <a href="../product-catalog/ProductCatalog.html" class="inline-flex items-center gap-1 font-label text-label-md text-pure-white hover:text-muted-gold self-start pt-1">
+              <span>Browse Regional Lots</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-6">
+          <div class="bg-primary-container/60 border border-pure-white/20 rounded-sm p-6 flex flex-col items-center">
+            <svg viewBox="0 0 420 340" class="w-full max-w-md" role="img" aria-label="Interactive map of Ethiopian coffee growing regions">
+              <path d="M120,40 L210,30 L270,85 L370,130 L340,210 L265,245 L210,295 L130,275 L70,220 L55,140 L90,85 Z" fill="#102B21" stroke="#C4A477" stroke-width="1.5"></path>
+              <circle cx="195" cy="155" r="4" fill="#FFFFFF"></circle>
+              <text x="204" y="159" fill="#FFFFFF" font-size="11" font-family="Manrope, sans-serif">Addis Ababa</text>
+              <g onclick="selectOriginPage(&#39;southwest&#39;)" class="cursor-pointer">
+                <circle cx="120" cy="190" r="9" fill="#C4A477"></circle>
+                <text x="68" y="212" fill="#C4A477" font-size="11" font-weight="600" font-family="Manrope, sans-serif">Southwest</text>
+              </g>
+              <g onclick="selectOriginPage(&#39;sidama&#39;)" class="cursor-pointer">
+                <circle cx="190" cy="218" r="8" fill="#708773" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="155" y="236" fill="#CBEADA" font-size="11" font-family="Manrope, sans-serif">Sidama</text>
+              </g>
+              <g onclick="selectOriginPage(&#39;yirgacheffe&#39;)" class="cursor-pointer">
+                <circle cx="182" cy="246" r="8" fill="#708773" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="115" y="256" fill="#CBEADA" font-size="11" font-family="Manrope, sans-serif">Yirgacheffe</text>
+              </g>
+              <g onclick="selectOriginPage(&#39;guji&#39;)" class="cursor-pointer">
+                <circle cx="218" cy="252" r="8" fill="#708773" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="230" y="256" fill="#CBEADA" font-size="11" font-family="Manrope, sans-serif">Guji</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REGIONAL TERROIR PROFILES -->
+    <section class="bg-surface py-section-lg border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-10">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Regional Profiles</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Four Distinct Highland Terroirs</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-surface-ivory border border-outline-variant rounded-sm overflow-hidden grid grid-cols-12">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmcu-gDJ3nlEs4MsggWoqNArVedDR2C6gc4DQ2n-Xp8KNyyagk-dfNsGp7u03dFKBe0lTDtU7w0mTQAAI4hBle7fcrrS71ZjdrwIE1wxoK8SZwRfcLW8atDfNOyHSHpYbHjkKjkq8EEruq9o-S01uSpvJlmjIebNDxOYYP-92MtkKNLV4YBRetadvJf0dLjwKHiyFbhr_G8xp3Z3QSmxCzM1TpqVeZGl5LGRJAUWNiqFJllud3JQzVlptzmW4" alt="Southwestern Ethiopian forest coffee" class="col-span-12 sm:col-span-5 w-full h-full object-cover min-h-[200px]">
+            <div class="col-span-12 sm:col-span-7 p-6 flex flex-col gap-2.5">
+              <span class="font-label text-label-sm uppercase text-secondary-text">1,750–2,050 m · [Editable: Farm District]</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Southwestern Ethiopia</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Semi-forest heirloom coffee with balanced body, sweet citrus, and warm spice.</p>
+              <a href="../our-farm/OurFarm.html" class="font-label text-label-md text-primary hover:underline pt-1">Explore Our Farm →</a>
+            </div>
+          </article>
+
+          <article class="bg-surface-ivory border border-outline-variant rounded-sm overflow-hidden grid grid-cols-12">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzWKTXkCuqOiIkusd4OMAUKBblLZV8pgrVeK6LYGzaKuaAOUDiH7VWSOj3ZETcDPOEvZMKf-MiKJN6al7i6Kj7ddmRoEnI4roHg3hOmPwUnRGf1r96hvgnp2iMY2D15KEancHCyoezqTE_KdJ31q2l-9JKsbSO5r03FoPnluAhlgoYjlaIyPNKAQ6XhD18xDju-f2q8gSETtFY8y6ttNfUEOjlZX36b2XBdx7SKs_8dx4rljLD_-xACPL2isjVp9s" alt="Yirgacheffe washed green coffee" class="col-span-12 sm:col-span-5 w-full h-full object-cover min-h-[200px]">
+            <div class="col-span-12 sm:col-span-7 p-6 flex flex-col gap-2.5">
+              <span class="font-label text-label-sm uppercase text-secondary-text">1,900–2,150 m · Washed &amp; Natural</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Yirgacheffe (Gedeb / Kochere)</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Signature white jasmine aromatics, bergamot, Meyer lemon, and delicate tea-like finish.</p>
+              <a href="../product-catalog/ProductCatalog.html" class="font-label text-label-md text-primary hover:underline pt-1">View Yirgacheffe Lots →</a>
+            </div>
+          </article>
+
+          <article class="bg-surface-ivory border border-outline-variant rounded-sm overflow-hidden grid grid-cols-12">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy9qpq0cSAJsoCWCw-8Uq86T7fhjsF1wn2MFfriDLZzAELPaxgx2G2wkY-d0U4OwAPXcIkPOAonUVGDg1AfG7K94Z2tQpd8RD-riffI5ODgZoPoI2fTbbRo_Ne4yw8WVs242jkvYuXGVH-8OFmLMK9clYqbnQNfiwJfuBzuqWIEXoNMXfMhA78rePAG-25NP11e2zW5xh9gnGE7CBxEZ8mKjyUmfTTcmFm4cRVu0ymSf8_NkV1kZpIXQg" alt="Guji natural coffee cherries" class="col-span-12 sm:col-span-5 w-full h-full object-cover min-h-[200px]">
+            <div class="col-span-12 sm:col-span-7 p-6 flex flex-col gap-2.5">
+              <span class="font-label text-label-sm uppercase text-secondary-text">2,000–2,250 m · Natural &amp; Washed</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Guji Zone (Hambela / Shakiso)</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Red-clay highlands yielding expressive stone fruit, wild berry, and crisp floral sweetness.</p>
+              <a href="../product-catalog/ProductCatalog.html" class="font-label text-label-md text-primary hover:underline pt-1">View Guji Lots →</a>
+            </div>
+          </article>
+
+          <article class="bg-surface-ivory border border-outline-variant rounded-sm overflow-hidden grid grid-cols-12">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP4WBrnKF6jAszu7XTXQ4F62LmXNP9dI7HD7SBx8J4aZBw56Nx03LitOpdQkYxNPMiWIeIRjdodTJhn5cYcGDl3HY0iCIy9HpYEfVe3unkIzkissarOUtIcHFKOvzmk_4mJywVrv7K63Xm286fodi2BRlLp8nQeIFZkA9xOnlkoz5MKnZWJ1hFAtgFg7HH8XUPHqETu6w2IeDx5sY7HdQIfTKa7c-MBnvHtUFBuj779bE750TGAMJGWwjN" alt="Sidama washed green coffee" class="col-span-12 sm:col-span-5 w-full h-full object-cover min-h-[200px]">
+            <div class="col-span-12 sm:col-span-7 p-6 flex flex-col gap-2.5">
+              <span class="font-label text-label-sm uppercase text-secondary-text">1,850–2,100 m · Washed</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Sidama (Bensa / Daye)</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Structured sweetness with tangerine, lemongrass, and clean cane-sugar clarity.</p>
+              <a href="../product-catalog/ProductCatalog.html" class="font-label text-label-md text-primary hover:underline pt-1">View Sidama Lots →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HARVEST CALENDAR & ALTITUDE MATRIX -->
+    <section class="bg-surface-ivory py-section-md">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-6">
+        <h2 class="font-headline text-headline-md text-on-surface">Ethiopian Harvest &amp; Shipping Calendar</h2>
+        <div class="overflow-x-auto bg-surface border border-outline-variant rounded-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container text-on-surface font-label text-label-sm uppercase">
+                <th class="p-4">Region</th>
+                <th class="p-4">Elevation</th>
+                <th class="p-4">Harvest Window</th>
+                <th class="p-4">Primary Processes</th>
+                <th class="p-4">Export Readiness [Editable]</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+              <tr>
+                <td class="p-4 font-semibold">Southwestern Ethiopia</td>
+                <td class="p-4 tabular-nums">1,750–2,050 m</td>
+                <td class="p-4">Oct – Jan</td>
+                <td class="p-4">Washed &amp; Natural</td>
+                <td class="p-4 text-on-surface-variant">[Editable: Feb – May]</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold">Yirgacheffe</td>
+                <td class="p-4 tabular-nums">1,900–2,150 m</td>
+                <td class="p-4">Nov – Jan</td>
+                <td class="p-4">Washed &amp; Natural</td>
+                <td class="p-4 text-on-surface-variant">[Editable: Feb – Jun]</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold">Guji Zone</td>
+                <td class="p-4 tabular-nums">2,000–2,250 m</td>
+                <td class="p-4">Nov – Feb</td>
+                <td class="p-4">Natural &amp; Washed</td>
+                <td class="p-4 text-on-surface-variant">[Editable: Mar – Jul]</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold">Sidama</td>
+                <td class="p-4 tabular-nums">1,850–2,100 m</td>
+                <td class="p-4">Nov – Jan</td>
+                <td class="p-4">Washed</td>
+                <td class="p-4 text-on-surface-variant">[Editable: Feb – Jun]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="bg-forest-green text-pure-white pt-16 pb-10">
+    <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-lg pb-12 border-b border-pure-white/15">
+      <div class="col-span-12 lg:col-span-4 flex flex-col gap-4 pr-6">
+        <span class="font-headline text-headline-sm text-pure-white" data-design-text-token="headline-sm">Moges Yimer Coffee Exporter</span>
+        <p class="font-body text-body-sm text-on-primary-container max-w-sm" data-design-text-token="body-sm">
+          Rooted in Ethiopia. Grown for the World. Dedicated to transparent sourcing, careful processing, and reliable international green coffee export.
+        </p>
+        <p class="font-body text-body-sm text-muted-gold" data-design-text-token="body-sm">
+          [Editable: Addis Ababa Office Address, Sub-city, Ethiopia]<br>
+          [Editable: export@mogesyimercoffee.com · +251 11 000 0000]
+        </p>
+      </div>
+      <div class="col-span-6 md:col-span-3 lg:col-span-2 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Navigation</span>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-on-primary-container">
+          <li><a href="../homepage-desktop/HomepageDesktop.html" class="hover:text-pure-white">Home</a></li>
+          <li><a href="../about-us/AboutUs.html" class="hover:text-pure-white">About Us</a></li>
+          <li><a href="CoffeeOrigins.html" class="hover:text-pure-white">Coffee Origins</a></li>
+          <li><a href="../our-farm/OurFarm.html" class="hover:text-pure-white">Our Farm</a></li>
+        </ul>
+      </div>
+      <div class="col-span-6 md:col-span-3 lg:col-span-2 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Coffee Lots</span>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-on-primary-container">
+          <li><a href="../product-catalog/ProductCatalog.html" class="hover:text-pure-white">All Green Arabica</a></li>
+          <li><a href="../request-sample/RequestSample.html" class="hover:text-pure-white">Request a Sample</a></li>
+        </ul>
+      </div>
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Harvest &amp; Offer Updates</span>
+        <form onsubmit="event.preventDefault(); document.getElementById(&#39;co-news-msg&#39;).classList.remove(&#39;hidden&#39;);" class="flex gap-2">
+          <input type="email" required placeholder="buyer@roastery.com" aria-label="Email for harvest updates" class="flex-1 px-4 py-2.5 rounded-sm bg-primary-container border border-pure-white/25 text-pure-white placeholder:text-on-primary-container/60 font-body text-body-sm focus:border-muted-gold focus:ring-0">
+          <button type="submit" class="px-4 py-2.5 rounded-sm bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90">Subscribe</button>
+        </form>
+        <p id="co-news-msg" class="hidden font-body text-body-sm text-muted-gold" role="status">Thank you. You are subscribed to seasonal offer updates.</p>
+      </div>
+    </div>
+    <div class="max-w-[1440px] mx-auto px-page-margin-desktop pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-primary-container">
+      <span>© 2026 Moges Yimer Coffee Exporter. All rights reserved.</span>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-pure-white">Privacy Policy</a>
+        <a href="#" class="hover:text-pure-white">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const originsData = {
+      southwest: {
+        title: 'Southwestern Ethiopia (Limu / Jimma / Kaffa)',
+        alt: '1,750–2,050 m',
+        desc: 'Home to Moges Yimer’s heritage farm operations. Forest-shaded Arabica yielding balanced sweetness, warm spice, and sweet citrus. [Editable: Verified Farm District]',
+        harvest: 'Harvest Window: October – January'
+      },
+      yirgacheffe: {
+        title: 'Yirgacheffe (Gedeb / Kochere)',
+        alt: '1,900–2,150 m',
+        desc: 'High-elevation washed and natural smallholder lots known for white floral aromatics, bergamot, and brisk citrus clarity. [Editable: Partner Stations]',
+        harvest: 'Harvest Window: November – January'
+      },
+      guji: {
+        title: 'Guji Zone (Hambela / Shakiso)',
+        alt: '2,000–2,250 m',
+        desc: 'Elevated red-clay highlands producing expressive sun-dried naturals and crisp washed coffees with stone fruit and berry notes. [Editable: Partner Stations]',
+        harvest: 'Harvest Window: November – February'
+      },
+      sidama: {
+        title: 'Sidama (Bensa / Daye)',
+        alt: '1,850–2,100 m',
+        desc: 'Lush southern highlands yielding structured washed lots with sweet tangerine, lemongrass, and clean cane-sugar finish. [Editable: Partner Stations]',
+        harvest: 'Harvest Window: November – January'
+      }
+    };
+    function selectOriginPage(key) {
+      const d = originsData[key];
+      if (!d) return;
+      document.getElementById('co-title').textContent = d.title;
+      document.getElementById('co-alt').textContent = d.alt;
+      document.getElementById('co-desc').textContent = d.desc;
+      document.getElementById('co-harvest').textContent = d.harvest;
+      ['southwest', 'yirgacheffe', 'guji', 'sidama'].forEach(k => {
+        const b = document.getElementById('co-btn-' + k);
+        b.className = k === key
+          ? 'px-3.5 py-2 rounded-sm bg-muted-gold text-on-secondary font-label text-label-md'
+          : 'px-3.5 py-2 rounded-sm border border-pure-white/30 text-pure-white hover:border-muted-gold font-label text-label-md';
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Coffee — Green Coffee Catalog | Moges Yimer Coffee Exporter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B21',
+        'pure-white': '#FFFFFF',
+        'warm-ivory': '#F7F4EC',
+        'muted-gold': '#C4A477',
+        'deep-charcoal': '#202B25',
+        'sage-green': '#708773',
+        'primary': '#102B21',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B352B',
+        'on-primary-container': '#CBEADA',
+        'secondary': '#C4A477',
+        'on-secondary': '#281800',
+        'secondary-text': '#745A33',
+        'tertiary': '#708773',
+        'on-tertiary': '#0A1D10',
+        'surface': '#FFFFFF',
+        'on-surface': '#202B25',
+        'surface-ivory': '#F7F4EC',
+        'on-surface-ivory': '#202B25',
+        'surface-container-low': '#F7F4EC',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E2D6',
+        'on-surface-variant': '#3E4943',
+        'outline': '#727974',
+        'outline-variant': '#D5D1C7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#203525',
+        'on-success': '#D9F8E8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'ethiopic': ['"Noto Sans Ethiopic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'ethiopic-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- GLOBAL HEADER (Solid Light Shell) -->
+  <header class="sticky top-0 z-50 bg-surface text-on-surface border-b border-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-10 xl:px-page-margin-desktop h-20 flex items-center justify-between gap-4">
+      <a href="../homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3 shrink-0">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary">
+          <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25"></circle>
+          <path d="M14 5C10.5 9.5 10.5 18.5 14 23C17.5 18.5 17.5 9.5 14 5Z" stroke="currentColor" stroke-width="1.25"></path>
+          <path d="M14 6.5C14 11 12.5 14 14 21.5" stroke="currentColor" stroke-width="1.25"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg tracking-wide leading-none text-primary whitespace-nowrap" data-design-text-token="title-lg">MOGES YIMER</span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-secondary-text whitespace-nowrap" data-design-text-token="label-sm">Coffee Exporter</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+        <a href="../homepage-desktop/HomepageDesktop.html" class="font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg text-primary border-b-2 border-primary pb-0.5 whitespace-nowrap" aria-haspopup="true">
+            <span data-design-text-token="label-lg">Our Coffee</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="ProductCatalog.html" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">All Green Coffee Lots</a>
+              <a href="ProductCatalog.html#washed" onclick="filterByProcess(&#39;Washed&#39;)" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Washed Arabica</a>
+              <a href="ProductCatalog.html#natural" onclick="filterByProcess(&#39;Natural&#39;)" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Natural Arabica</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" aria-haspopup="true">
+            <span data-design-text-token="label-lg">Origins &amp; Farm</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="../homepage-desktop/HomepageDesktop.html#about" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Southwestern Farm Story</a>
+              <a href="../homepage-desktop/HomepageDesktop.html#origins" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Interactive Origin Map</a>
+              <a href="../homepage-desktop/HomepageDesktop.html#quality" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Quality &amp; Processing</a>
+              <a href="../homepage-desktop/HomepageDesktop.html#services" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Export Services</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" aria-haspopup="true">
+            <span data-design-text-token="label-lg">Buyer Center</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="../homepage-desktop/HomepageDesktop.html#buyer-center" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Buyer Center Overview</a>
+              <a href="../request-sample/RequestSample.html" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Request a Sample</a>
+              <a href="../homepage-desktop/HomepageDesktop.html#buyer-center" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary">Bulk Export RFQ</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="../homepage-desktop/HomepageDesktop.html#journal" class="font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Journal</a>
+        <a href="../homepage-desktop/HomepageDesktop.html#contact" class="font-label text-label-lg whitespace-nowrap hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:flex items-center border border-outline-variant rounded-sm overflow-hidden">
+          <button type="button" class="px-2.5 py-1.5 font-label text-label-sm bg-primary text-on-primary" data-design-text-token="label-sm">EN</button>
+          <button type="button" class="px-2.5 py-1.5 font-ethiopic text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">አማ</button>
+        </div>
+        <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Request a Quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- PAGE INTRODUCTION -->
+    <section class="bg-surface-ivory border-b border-outline-variant py-14">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-lg items-end">
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-3">
+          <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-variant flex items-center gap-2">
+            <a href="../homepage-desktop/HomepageDesktop.html" class="hover:text-primary">Home</a>
+            <span>/</span>
+            <span class="text-primary">Our Coffee</span>
+          </nav>
+          <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">Green Arabica Coffee Catalog</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            Browse current-crop Ethiopian washed and natural green coffee offerings prepared for international roasters, importers, and wholesale partners.
+          </p>
+        </div>
+        <div class="col-span-12 lg:col-span-4 flex lg:justify-end gap-3">
+          <button type="button" onclick="filterByProcess(&#39;all&#39;)" class="px-4 py-2 rounded-sm border border-primary bg-primary text-on-primary font-label text-label-md uppercase" id="cat-all">All Lots</button>
+          <button type="button" onclick="filterByProcess(&#39;Washed&#39;)" class="px-4 py-2 rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-md uppercase hover:border-primary" id="cat-washed">Washed</button>
+          <button type="button" onclick="filterByProcess(&#39;Natural&#39;)" class="px-4 py-2 rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-md uppercase hover:border-primary" id="cat-natural">Natural</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG WORKSPACE (SIDEBAR FILTERS + GRID/LIST) -->
+    <section class="bg-surface py-12">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl">
+
+        <!-- FILTERS SIDEBAR -->
+        <aside class="col-span-12 lg:col-span-3 flex flex-col gap-6 border-r-0 lg:border-r border-outline-variant pr-0 lg:pr-6">
+          <div>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md uppercase text-on-surface">Search Lots</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+                <input id="catalog-search" type="search" oninput="applyFilters()" placeholder="Origin, note, grade..." class="w-full pl-10 pr-4 py-2.5 rounded-sm border border-outline bg-surface text-on-surface font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </label>
+          </div>
+
+          <div class="border-t border-outline-variant pt-5 flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-on-surface">Origin Region</span>
+            <select id="filter-origin" onchange="applyFilters()" aria-label="Filter by origin region" class="w-full px-3 py-2 rounded-sm border border-outline bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Ethiopian Regions</option>
+              <option value="Yirgacheffe">Yirgacheffe</option>
+              <option value="Guji">Guji Zone</option>
+              <option value="Sidama">Sidama</option>
+              <option value="Limu">Limu / Jimma</option>
+            </select>
+          </div>
+
+          <div class="border-t border-outline-variant pt-5 flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-on-surface">Processing Method</span>
+            <select id="filter-process" onchange="applyFilters()" aria-label="Filter by processing method" class="w-full px-3 py-2 rounded-sm border border-outline bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Methods</option>
+              <option value="Washed">Washed</option>
+              <option value="Natural">Sun-Dried Natural</option>
+            </select>
+          </div>
+
+          <div class="border-t border-outline-variant pt-5 flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-on-surface">Export Grade</span>
+            <select id="filter-grade" onchange="applyFilters()" aria-label="Filter by grade" class="w-full px-3 py-2 rounded-sm border border-outline bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Grades</option>
+              <option value="Grade 1">Grade 1</option>
+              <option value="Grade 2">Grade 2</option>
+            </select>
+          </div>
+
+          <div class="border-t border-outline-variant pt-5 flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-on-surface">Flavor Profile</span>
+            <select id="filter-flavor" onchange="applyFilters()" aria-label="Filter by flavor profile" class="w-full px-3 py-2 rounded-sm border border-outline bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Flavor Profiles</option>
+              <option value="jasmine">Floral &amp; Jasmine</option>
+              <option value="citrus">Citrus &amp; Bergamot</option>
+              <option value="peach">Stone Fruit &amp; Berry</option>
+              <option value="chocolate">Chocolate &amp; Spice</option>
+            </select>
+          </div>
+
+          <div class="border-t border-outline-variant pt-5 flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-on-surface">Availability</span>
+            <select id="filter-availability" onchange="applyFilters()" aria-label="Filter by availability" class="w-full px-3 py-2 rounded-sm border border-outline bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Statuses</option>
+              <option value="Available">Spot / Available</option>
+              <option value="Pre-Order">Pre-Order / Forward</option>
+            </select>
+          </div>
+
+          <button type="button" onclick="resetFilters()" class="w-full py-2.5 rounded-sm border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-md uppercase transition-colors duration-state-change">
+            Reset All Filters
+          </button>
+
+          <!-- Inquiry Basket Summary -->
+          <div class="border border-primary bg-surface-ivory rounded-sm p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-primary">Inquiry Basket</span>
+              <span id="catalog-basket-count" class="px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm tabular-nums">0</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Select lots to request samples or bulk quotes together.</p>
+            <a href="../request-sample/RequestSample.html" class="w-full text-center py-2 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Proceed to Sample Request</a>
+          </div>
+        </aside>
+
+        <!-- RESULTS AREA -->
+        <div class="col-span-12 lg:col-span-9 flex flex-col gap-6">
+          <!-- Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-outline-variant">
+            <div class="flex flex-col gap-2">
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Showing <span id="results-count" class="font-semibold text-on-surface tabular-nums">6</span> green coffee offerings
+              </p>
+              <div id="active-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <select id="sort-select" onchange="sortLots()" aria-label="Sort offerings" class="px-3 py-2 rounded-sm border border-outline bg-surface font-body text-body-sm text-on-surface">
+                <option value="featured">Sort: Featured Harvest</option>
+                <option value="origin">Sort: Origin A–Z</option>
+                <option value="grade">Sort: Grade</option>
+              </select>
+              <div class="flex border border-outline-variant rounded-sm overflow-hidden">
+                <button type="button" onclick="setView(&#39;grid&#39;)" id="btn-grid" aria-label="Grid view" class="p-2 bg-primary text-on-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+                </button>
+                <button type="button" onclick="setView(&#39;list&#39;)" id="btn-list" aria-label="List view" class="p-2 bg-surface text-on-surface-variant hover:text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg">
+            <!-- Lot 1 -->
+            <article class="lot-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between" data-origin="Yirgacheffe" data-process="Washed" data-grade="Grade 1" data-avail="Available" data-text="gedeb worka yirgacheffe washed jasmine lemon tea grade 1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzWKTXkCuqOiIkusd4OMAUKBblLZV8pgrVeK6LYGzaKuaAOUDiH7VWSOj3ZETcDPOEvZMKf-MiKJN6al7i6Kj7ddmRoEnI4roHg3hOmPwUnRGf1r96hvgnp2iMY2D15KEancHCyoezqTE_KdJ31q2l-9JKsbSO5r03FoPnluAhlgoYjlaIyPNKAQ6XhD18xDju-f2q8gSETtFY8y6ttNfUEOjlZX36b2XBdx7SKs_8dx4rljLD_-xACPL2isjVp9s" alt="Gedeb Worka Washed" class="w-full aspect-[4/3] object-cover border-b border-outline-variant">
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-secondary-text">Yirgacheffe · Grade 1</span>
+                      <span class="px-2 py-1 rounded-sm bg-success text-on-success font-label text-label-sm uppercase shrink-0">Available</span>
+                    </div>
+                    <h2 class="font-headline text-title-lg text-on-surface">Gedeb Worka Washed</h2>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Washed · 1,950–2,150 m</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Notes: White jasmine, Meyer lemon, black tea.</p>
+                </div>
+              </div>
+              <div class="p-5 pt-0 flex flex-col gap-2">
+                <div class="flex gap-2">
+                  <a href="../product-detail/ProductDetail.html" class="flex-1 text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">View Details</a>
+                  <a href="../request-sample/RequestSample.html" class="px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-surface-ivory">Sample</a>
+                </div>
+                <button type="button" onclick="addToInquiryBasket(this)" data-lot="Gedeb Worka Washed" class="w-full py-2 rounded-sm border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md">+ Add to Inquiry Basket</button>
+              </div>
+            </article>
+
+            <!-- Lot 2 -->
+            <article class="lot-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between" data-origin="Guji" data-process="Natural" data-grade="Grade 1" data-avail="Available" data-text="hambela wamena guji natural peach berry bergamot grade 1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy9qpq0cSAJsoCWCw-8Uq86T7fhjsF1wn2MFfriDLZzAELPaxgx2G2wkY-d0U4OwAPXcIkPOAonUVGDg1AfG7K94Z2tQpd8RD-riffI5ODgZoPoI2fTbbRo_Ne4yw8WVs242jkvYuXGVH-8OFmLMK9clYqbnQNfiwJfuBzuqWIEXoNMXfMhA78rePAG-25NP11e2zW5xh9gnGE7CBxEZ8mKjyUmfTTcmFm4cRVu0ymSf8_NkV1kZpIXQg" alt="Hambela Wamena Natural" class="w-full aspect-[4/3] object-cover border-b border-outline-variant">
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-secondary-text">Guji Zone · [Editable: Grade 1]</span>
+                      <span class="px-2 py-1 rounded-sm bg-success text-on-success font-label text-label-sm uppercase shrink-0">[Editable: Available]</span>
+                    </div>
+                    <h2 class="font-headline text-title-lg text-on-surface">Hambela Wamena Natural</h2>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Natural · 2,050–2,250 m</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Illustrative Notes: Ripe peach, wild berry, bergamot, cocoa.</p>
+                </div>
+              </div>
+              <div class="p-5 pt-0 flex flex-col gap-2">
+                <div class="flex gap-2">
+                  <a href="../product-detail/ProductDetail.html" class="flex-1 text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">View Details</a>
+                  <a href="../request-sample/RequestSample.html" class="px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-surface-ivory">Sample</a>
+                </div>
+                <button type="button" onclick="addToInquiryBasket(this)" data-lot="Hambela Wamena Natural" class="w-full py-2 rounded-sm border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md">+ Add to Inquiry Basket</button>
+              </div>
+            </article>
+
+            <!-- Lot 3 -->
+            <article class="lot-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between" data-origin="Sidama" data-process="Washed" data-grade="Grade 1" data-avail="Pre-Order" data-text="bensa daye sidama washed tangerine lemongrass cane sugar citrus grade 1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP4WBrnKF6jAszu7XTXQ4F62LmXNP9dI7HD7SBx8J4aZBw56Nx03LitOpdQkYxNPMiWIeIRjdodTJhn5cYcGDl3HY0iCIy9HpYEfVe3unkIzkissarOUtIcHFKOvzmk_4mJywVrv7K63Xm286fodi2BRlLp8nQeIFZkA9xOnlkoz5MKnZWJ1hFAtgFg7HH8XUPHqETu6w2IeDx5sY7HdQIfTKa7c-MBnvHtUFBuj779bE750TGAMJGWwjN" alt="Bensa Daye Washed" class="w-full aspect-[4/3] object-cover border-b border-outline-variant">
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-secondary-text">Sidama · [Editable: Grade 1]</span>
+                      <span class="px-2 py-1 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm uppercase shrink-0">[Editable: Pre-Order]</span>
+                    </div>
+                    <h2 class="font-headline text-title-lg text-on-surface">Bensa Daye Washed</h2>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Washed · 1,850–2,100 m</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Illustrative Notes: Tangerine, lemongrass, cane sugar.</p>
+                </div>
+              </div>
+              <div class="p-5 pt-0 flex flex-col gap-2">
+                <div class="flex gap-2">
+                  <a href="../product-detail/ProductDetail.html" class="flex-1 text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">View Details</a>
+                  <a href="../request-sample/RequestSample.html" class="px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-surface-ivory">Sample</a>
+                </div>
+                <button type="button" onclick="addToInquiryBasket(this)" data-lot="Bensa Daye Washed" class="w-full py-2 rounded-sm border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md">+ Add to Inquiry Basket</button>
+              </div>
+            </article>
+
+            <!-- Lot 4 -->
+            <article class="lot-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between" data-origin="Yirgacheffe" data-process="Natural" data-grade="Grade 1" data-avail="Available" data-text="kochalie yirgacheffe natural strawberry hibiscus honey peach berry grade 1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy9qpq0cSAJsoCWCw-8Uq86T7fhjsF1wn2MFfriDLZzAELPaxgx2G2wkY-d0U4OwAPXcIkPOAonUVGDg1AfG7K94Z2tQpd8RD-riffI5ODgZoPoI2fTbbRo_Ne4yw8WVs242jkvYuXGVH-8OFmLMK9clYqbnQNfiwJfuBzuqWIEXoNMXfMhA78rePAG-25NP11e2zW5xh9gnGE7CBxEZ8mKjyUmfTTcmFm4cRVu0ymSf8_NkV1kZpIXQg" alt="Kochere Natural" class="w-full aspect-[4/3] object-cover border-b border-outline-variant">
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-secondary-text">Yirgacheffe · [Editable: Grade 1]</span>
+                      <span class="px-2 py-1 rounded-sm bg-success text-on-success font-label text-label-sm uppercase shrink-0">[Editable: Available]</span>
+                    </div>
+                    <h2 class="font-headline text-title-md text-on-surface">Kochere Raised-Bed Natural</h2>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Natural · 1,900–2,050 m</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Illustrative Notes: Strawberry, hibiscus, wildflower honey.</p>
+                </div>
+              </div>
+              <div class="p-5 pt-0 flex flex-col gap-2">
+                <div class="flex gap-2">
+                  <a href="../product-detail/ProductDetail.html" class="flex-1 text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">View Details</a>
+                  <a href="../request-sample/RequestSample.html" class="px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-surface-ivory">Sample</a>
+                </div>
+                <button type="button" onclick="addToInquiryBasket(this)" data-lot="Kochere Raised-Bed Natural" class="w-full py-2 rounded-sm border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md">+ Add to Inquiry Basket</button>
+              </div>
+            </article>
+
+            <!-- Lot 5 -->
+            <article class="lot-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between" data-origin="Limu" data-process="Washed" data-grade="Grade 2" data-avail="Available" data-text="limu inara washed dark chocolate spice citrus grade 2">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzWKTXkCuqOiIkusd4OMAUKBblLZV8pgrVeK6LYGzaKuaAOUDiH7VWSOj3ZETcDPOEvZMKf-MiKJN6al7i6Kj7ddmRoEnI4roHg3hOmPwUnRGf1r96hvgnp2iMY2D15KEancHCyoezqTE_KdJ31q2l-9JKsbSO5r03FoPnluAhlgoYjlaIyPNKAQ6XhD18xDju-f2q8gSETtFY8y6ttNfUEOjlZX36b2XBdx7SKs_8dx4rljLD_-xACPL2isjVp9s" alt="Limu Inara Washed" class="w-full aspect-[4/3] object-cover border-b border-outline-variant">
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-secondary-text">Limu · [Editable: Grade 2]</span>
+                      <span class="px-2 py-1 rounded-sm bg-success text-on-success font-label text-label-sm uppercase shrink-0">[Editable: Available]</span>
+                    </div>
+                    <h2 class="font-headline text-title-lg text-on-surface">Limu Inara Washed</h2>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Washed · 1,750–1,950 m</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Illustrative Notes: Sweet citrus, dark chocolate, warm spice.</p>
+                </div>
+              </div>
+              <div class="p-5 pt-0 flex flex-col gap-2">
+                <div class="flex gap-2">
+                  <a href="../product-detail/ProductDetail.html" class="flex-1 text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">View Details</a>
+                  <a href="../request-sample/RequestSample.html" class="px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-surface-ivory">Sample</a>
+                </div>
+                <button type="button" onclick="addToInquiryBasket(this)" data-lot="Limu Inara Washed" class="w-full py-2 rounded-sm border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md">+ Add to Inquiry Basket</button>
+              </div>
+            </article>
+
+            <!-- Lot 6 -->
+            <article class="lot-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between" data-origin="Guji" data-process="Washed" data-grade="Grade 1" data-avail="Pre-Order" data-text="shakiso guji washed apricot elderflower bergamot citrus jasmine grade 1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP4WBrnKF6jAszu7XTXQ4F62LmXNP9dI7HD7SBx8J4aZBw56Nx03LitOpdQkYxNPMiWIeIRjdodTJhn5cYcGDl3HY0iCIy9HpYEfVe3unkIzkissarOUtIcHFKOvzmk_4mJywVrv7K63Xm286fodi2BRlLp8nQeIFZkA9xOnlkoz5MKnZWJ1hFAtgFg7HH8XUPHqETu6w2IeDx5sY7HdQIfTKa7c-MBnvHtUFBuj779bE750TGAMJGWwjN" alt="Shakiso Guji Washed" class="w-full aspect-[4/3] object-cover border-b border-outline-variant">
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-sm uppercase text-secondary-text">Guji Zone · [Editable: Grade 1]</span>
+                      <span class="px-2 py-1 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm uppercase shrink-0">[Editable: Pre-Order]</span>
+                    </div>
+                    <h2 class="font-headline text-title-lg text-on-surface">Shakiso Highland Washed</h2>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Washed · 1,950–2,150 m</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Illustrative Notes: Apricot, elderflower, crisp bergamot.</p>
+                </div>
+              </div>
+              <div class="p-5 pt-0 flex flex-col gap-2">
+                <div class="flex gap-2">
+                  <a href="../product-detail/ProductDetail.html" class="flex-1 text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">View Details</a>
+                  <a href="../request-sample/RequestSample.html" class="px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-surface-ivory">Sample</a>
+                </div>
+                <button type="button" onclick="addToInquiryBasket(this)" data-lot="Shakiso Highland Washed" class="w-full py-2 rounded-sm border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md">+ Add to Inquiry Basket</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty / No-Results State -->
+          <div id="empty-state" class="hidden border border-outline-variant bg-surface-ivory rounded-sm p-12 text-center flex flex-col items-center gap-4">
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">filter_alt_off</span>
+            <h3 class="font-headline text-headline-md text-on-surface">No green coffee lots match your criteria</h3>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md">Try clearing one or more origin, grade, or processing filters, or contact our export desk for bespoke sourcing.</p>
+            <button type="button" onclick="resetFilters()" class="px-6 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg">Clear All Filters</button>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Catalog pagination" class="flex items-center justify-between border-t border-outline-variant pt-6">
+            <span class="font-body text-body-sm text-on-surface-variant">Page 1 of 1</span>
+            <div class="flex items-center gap-2">
+              <button type="button" disabled class="px-3 py-1.5 rounded-sm border border-outline-variant bg-surface-container text-on-surface-variant cursor-not-allowed font-label text-label-md">Previous</button>
+              <button type="button" class="px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">1</button>
+              <button type="button" disabled class="px-3 py-1.5 rounded-sm border border-outline-variant bg-surface-container text-on-surface-variant cursor-not-allowed font-label text-label-md">Next</button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="bg-forest-green text-pure-white pt-16 pb-10">
+    <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-lg pb-12 border-b border-pure-white/15">
+      <div class="col-span-12 lg:col-span-4 flex flex-col gap-4 pr-6">
+        <span class="font-headline text-headline-sm text-pure-white" data-design-text-token="headline-sm">Moges Yimer Coffee Exporter</span>
+        <p class="font-body text-body-sm text-on-primary-container max-w-sm" data-design-text-token="body-sm">
+          Rooted in Ethiopia. Grown for the World. Dedicated to transparent sourcing, careful processing, and reliable international green coffee export.
+        </p>
+        <p class="font-body text-body-sm text-muted-gold" data-design-text-token="body-sm">
+          [Editable: Addis Ababa Office Address, Sub-city, Ethiopia]<br>
+          [Editable: export@mogesyimercoffee.com · +251 11 000 0000]
+        </p>
+      </div>
+
+      <div class="col-span-6 md:col-span-3 lg:col-span-2 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Navigation</span>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-on-primary-container">
+          <li><a href="../homepage-desktop/HomepageDesktop.html" class="hover:text-pure-white">Home</a></li>
+          <li><a href="../homepage-desktop/HomepageDesktop.html#about" class="hover:text-pure-white">About Us</a></li>
+          <li><a href="../homepage-desktop/HomepageDesktop.html#origins" class="hover:text-pure-white">Coffee Origins</a></li>
+          <li><a href="../homepage-desktop/HomepageDesktop.html#quality" class="hover:text-pure-white">Quality &amp; Processing</a></li>
+          <li><a href="../homepage-desktop/HomepageDesktop.html#journal" class="hover:text-pure-white">Journal</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-6 md:col-span-3 lg:col-span-2 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Coffee Lots</span>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-on-primary-container">
+          <li><a href="ProductCatalog.html" class="hover:text-pure-white">All Green Arabica</a></li>
+          <li><a href="ProductCatalog.html#washed" class="hover:text-pure-white">Washed Lots</a></li>
+          <li><a href="ProductCatalog.html#natural" class="hover:text-pure-white">Natural Lots</a></li>
+          <li><a href="../request-sample/RequestSample.html" class="hover:text-pure-white">Request a Sample</a></li>
+          <li><a href="../homepage-desktop/HomepageDesktop.html#buyer-center" class="hover:text-pure-white">Bulk Export RFQ</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Harvest &amp; Offer Updates</span>
+        <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">
+          Receive seasonal Ethiopian harvest dispatches and fresh-crop availability sheets.
+        </p>
+        <form onsubmit="event.preventDefault(); document.getElementById(&#39;cat-newsletter-msg&#39;).classList.remove(&#39;hidden&#39;);" class="flex gap-2">
+          <input type="email" required placeholder="buyer@roastery.com" aria-label="Email for harvest updates" class="flex-1 px-4 py-2.5 rounded-sm bg-primary-container border border-pure-white/25 text-pure-white placeholder:text-on-primary-container/60 font-body text-body-sm focus:border-muted-gold focus:ring-0">
+          <button type="submit" class="px-4 py-2.5 rounded-sm bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90">Subscribe</button>
+        </form>
+        <p id="cat-newsletter-msg" class="hidden font-body text-body-sm text-muted-gold" role="status">Thank you. You are subscribed to seasonal offer updates.</p>
+      </div>
+    </div>
+
+    <div class="max-w-[1440px] mx-auto px-page-margin-desktop pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-primary-container">
+      <span>© 2026 Moges Yimer Coffee Exporter. All rights reserved.</span>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-pure-white">Privacy Policy</a>
+        <a href="#" class="hover:text-pure-white">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const basketSet = new Set();
+
+    function addToInquiryBasket(btn) {
+      const lot = btn.dataset.lot;
+      if (basketSet.has(lot)) {
+        basketSet.delete(lot);
+        btn.textContent = '+ Add to Inquiry Basket';
+        btn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+      } else {
+        basketSet.add(lot);
+        btn.textContent = '✓ In Inquiry Basket';
+        btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+      }
+      document.getElementById('catalog-basket-count').textContent = basketSet.size;
+    }
+
+    function filterByProcess(proc) {
+      document.getElementById('filter-process').value = proc;
+      applyFilters();
+    }
+
+    function clearSingleFilter(id) {
+      const el = document.getElementById(id);
+      if (el) el.value = id === 'catalog-search' ? '' : 'all';
+      applyFilters();
+    }
+
+    function renderActiveChips(filters) {
+      const container = document.getElementById('active-chips');
+      container.innerHTML = '';
+      filters.forEach(f => {
+        if (f.value && f.value !== 'all') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-ivory border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary';
+          btn.innerHTML = `<span>${f.label}: ${f.value}</span><span aria-hidden="true">×</span>`;
+          btn.onclick = () => clearSingleFilter(f.id);
+          container.appendChild(btn);
+        }
+      });
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('catalog-search').value.toLowerCase();
+      const origin = document.getElementById('filter-origin').value;
+      const process = document.getElementById('filter-process').value;
+      const grade = document.getElementById('filter-grade').value;
+      const flavor = document.getElementById('filter-flavor').value;
+      const avail = document.getElementById('filter-availability').value;
+
+      renderActiveChips([
+        { id: 'catalog-search', label: 'Search', value: q },
+        { id: 'filter-origin', label: 'Origin', value: origin },
+        { id: 'filter-process', label: 'Process', value: process },
+        { id: 'filter-grade', label: 'Grade', value: grade },
+        { id: 'filter-flavor', label: 'Flavor', value: flavor },
+        { id: 'filter-availability', label: 'Status', value: avail }
+      ]);
+
+      const cards = document.querySelectorAll('.lot-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const matchQ = !q || card.dataset.text.includes(q);
+        const matchOrigin = origin === 'all' || card.dataset.origin === origin;
+        const matchProcess = process === 'all' || card.dataset.process === process;
+        const matchGrade = grade === 'all' || card.dataset.grade === grade;
+        const matchFlavor = flavor === 'all' || card.dataset.text.includes(flavor);
+        const matchAvail = avail === 'all' || card.dataset.avail === avail;
+        if (matchQ && matchOrigin && matchProcess && matchGrade && matchFlavor && matchAvail) {
+          card.classList.remove('hidden');
+          visible++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      document.getElementById('results-count').textContent = visible;
+      document.getElementById('empty-state').classList.toggle('hidden', visible > 0);
+    }
+
+    function sortLots() {
+      const mode = document.getElementById('sort-select').value;
+      const grid = document.getElementById('catalog-grid');
+      const cards = Array.from(grid.querySelectorAll('.lot-card'));
+      cards.sort((a, b) => {
+        if (mode === 'origin') return a.dataset.origin.localeCompare(b.dataset.origin);
+        if (mode === 'grade') return a.dataset.grade.localeCompare(b.dataset.grade);
+        return 0;
+      });
+      cards.forEach(c => grid.appendChild(c));
+    }
+
+    function resetFilters() {
+      document.getElementById('catalog-search').value = '';
+      document.getElementById('filter-origin').value = 'all';
+      document.getElementById('filter-process').value = 'all';
+      document.getElementById('filter-grade').value = 'all';
+      document.getElementById('filter-flavor').value = 'all';
+      document.getElementById('filter-availability').value = 'all';
+      applyFilters();
+    }
+
+    function setView(mode) {
+      const grid = document.getElementById('catalog-grid');
+      const btnGrid = document.getElementById('btn-grid');
+      const btnList = document.getElementById('btn-list');
+      if (mode === 'list') {
+        grid.className = 'grid grid-cols-1 gap-4';
+        btnList.className = 'p-2 bg-primary text-on-primary';
+        btnGrid.className = 'p-2 bg-surface text-on-surface-variant hover:text-primary';
+      } else {
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg';
+        btnGrid.className = 'p-2 bg-primary text-on-primary';
+        btnList.className = 'p-2 bg-surface text-on-surface-variant hover:text-primary';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity Logs — Moges Yimer CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#16865D",
+        "on-primary": "#FFFFFF",
+        "primary-hover": "#126E4C",
+        "primary-soft": "#E8F5EF",
+        "primary-text": "#0F6646",
+        sidebar: "#102B21",
+        "sidebar-hover": "#193D30",
+        "sidebar-active": "#16865D",
+        "on-sidebar": "#FFFFFF",
+        "on-sidebar-muted": "#A7C4B8",
+        surface: "#FFFFFF",
+        "surface-muted": "#F5F7FA",
+        "surface-subtle": "#EDF1F5",
+        "on-surface": "#17212B",
+        "secondary-text": "#475569",
+        outline: "#E2E8F0",
+        "outline-strong": "#CBD5E1",
+        info: "#2563EB",
+        "info-soft": "#EFF6FF",
+        warning: "#D97706",
+        "warning-text": "#B45309",
+        "warning-soft": "#FFFBEB",
+        error: "#DC2626",
+        "error-soft": "#FEF2F2"
+      },
+      fontFamily: {
+        display: ["Inter", "Manrope", "sans-serif"],
+        headline: ["Inter", "Manrope", "sans-serif"],
+        title: ["Inter", "Manrope", "sans-serif"],
+        body: ["Inter", "Manrope", "sans-serif"],
+        label: ["Inter", "Manrope", "sans-serif"],
+        ethiopic: ["Noto Sans Ethiopic", "sans-serif"]
+      },
+      fontSize: {
+        "display-md": ["28px", { lineHeight: "36px", letterSpacing: "-0.4px", fontWeight: "600" }],
+        "headline-lg": ["22px", { lineHeight: "30px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-md": ["18px", { lineHeight: "26px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "title-md": ["15px", { lineHeight: "22px", fontWeight: "600" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.2px", fontWeight: "600" }],
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.5px", fontWeight: "600" }],
+        "ethiopic-md": ["14px", { lineHeight: "22px", fontWeight: "500" }]
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-muted text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="hidden lg:flex w-64 shrink-0 bg-sidebar text-on-sidebar flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 px-5 flex items-center border-b border-on-sidebar/10">
+      <a href="../cms-dashboard/CmsDashboard.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label text-label-md">MY</span>
+        <div>
+          <span class="font-title text-title-md block leading-none">Moges Yimer</span>
+          <span class="font-label text-label-sm text-on-sidebar-muted">CMS Admin</span>
+        </div>
+      </a>
+    </div>
+    <nav class="flex-1 px-3 py-4 flex flex-col gap-5" aria-label="CMS Sidebar">
+      <div>
+        <span class="px-3 font-label text-label-sm uppercase text-on-sidebar-muted">Administration</span>
+        <div class="mt-1.5 flex flex-col gap-0.5">
+          <a href="../cms-dashboard/CmsDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="../cms-users-roles/CmsUsersRoles.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">group</span><span>Users &amp; Roles</span></a>
+          <a href="../cms-settings/CmsSettings.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span><span>Website Settings</span></a>
+          <a href="CmsActivityLogs.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-primary text-on-primary font-label text-body-sm font-medium"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span><span>Activity Logs</span></a>
+          <a href="../cms-security/CmsSecurity.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield</span><span>Security &amp; Backups</span></a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-4 lg:px-6 flex items-center justify-between gap-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-secondary-text">
+        <span>Administration</span><span>/</span><span class="font-medium text-on-surface">Activity Logs</span>
+      </nav>
+      <button type="button" class="px-3.5 py-2 rounded-lg border border-outline bg-surface font-label text-body-sm text-on-surface hover:bg-surface-muted">Export Audit CSV</button>
+    </header>
+
+    <main class="flex-1 p-4 lg:p-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 class="font-display text-display-md text-on-surface">Read-Only Audit Trail</h1>
+          <p class="font-body text-body-sm text-secondary-text">Immutable log of content publishes, lot updates, and buyer desk actions (Sample Data).</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-surface border border-outline font-label text-label-sm text-secondary-text">Read-Only</span>
+      </div>
+
+      <div class="bg-surface border border-outline rounded-xl p-4 flex flex-wrap gap-3">
+        <input type="search" placeholder="Search resource or user..." aria-label="Search logs" class="w-full sm:w-64 rounded-lg border-outline bg-surface-muted font-body text-body-sm">
+        <select aria-label="Action filter" class="rounded-lg border-outline bg-surface font-body text-body-sm">
+          <option>All Action Types</option>
+          <option>Published</option>
+          <option>Updated</option>
+          <option>Status Changed</option>
+        </select>
+        <input type="date" aria-label="Filter by date" class="rounded-lg border-outline bg-surface font-body text-body-sm">
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 bg-surface border border-outline rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-muted border-b border-outline font-label text-label-sm uppercase text-secondary-text">
+                <tr>
+                  <th class="py-3 px-4">Timestamp</th>
+                  <th class="py-3 px-4">User</th>
+                  <th class="py-3 px-4">Action</th>
+                  <th class="py-3 px-4">Resource</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline font-body text-body-sm">
+                <tr class="cursor-pointer hover:bg-surface-muted" onclick="showAudit(&#39;Abebe Yimer&#39;, &#39;Published&#39;, &#39;Homepage Hero&#39;, &#39;Rooted in Ethiopia&#39;, &#39;Rooted in Ethiopia. Grown for the World.&#39;)">
+                  <td class="py-3 px-4 text-secondary-text tabular-nums">2026-12-06 11:42</td>
+                  <td class="py-3 px-4 font-medium">Abebe Yimer</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm">Published</span></td>
+                  <td class="py-3 px-4">Homepage Hero</td>
+                </tr>
+                <tr class="cursor-pointer hover:bg-surface-muted" onclick="showAudit(&#39;Dawit Bekele&#39;, &#39;Status Changed&#39;, &#39;RFQ-2026-104&#39;, &#39;New&#39;, &#39;Under Review&#39;)">
+                  <td class="py-3 px-4 text-secondary-text tabular-nums">2026-12-06 10:15</td>
+                  <td class="py-3 px-4 font-medium">Dawit Bekele</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm">Status Changed</span></td>
+                  <td class="py-3 px-4">RFQ-2026-104</td>
+                </tr>
+                <tr class="cursor-pointer hover:bg-surface-muted" onclick="showAudit(&#39;Selamawit Tadesse&#39;, &#39;Updated&#39;, &#39;Yirgacheffe Kochere G1&#39;, &#39;320 bags&#39;, &#39;280 bags&#39;)">
+                  <td class="py-3 px-4 text-secondary-text tabular-nums">2026-12-05 16:30</td>
+                  <td class="py-3 px-4 font-medium">Selamawit Tadesse</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-info-soft text-info font-label text-label-sm">Updated</span></td>
+                  <td class="py-3 px-4">Yirgacheffe Kochere G1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AUDIT DETAIL DRAWER -->
+        <aside class="lg:col-span-4 bg-surface border border-outline rounded-xl p-5 flex flex-col gap-4">
+          <span class="font-label text-label-sm uppercase text-secondary-text">Audit Detail</span>
+          <h2 id="aud-res" class="font-headline text-headline-md text-on-surface">Homepage Hero</h2>
+          <p id="aud-meta" class="font-body text-body-sm text-secondary-text">Published by Abebe Yimer</p>
+          <div class="p-3 rounded-lg bg-surface-muted border border-outline">
+            <span class="font-label text-label-sm uppercase text-secondary-text block">Previous Value</span>
+            <p id="aud-prev" class="font-body text-body-sm text-on-surface mt-1">Rooted in Ethiopia</p>
+          </div>
+          <div class="p-3 rounded-lg bg-primary-soft border border-primary/20">
+            <span class="font-label text-label-sm uppercase text-primary-text block">Updated Value</span>
+            <p id="aud-next" class="font-body text-body-sm text-on-surface mt-1">Rooted in Ethiopia. Grown for the World.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showAudit(user, action, res, prev, next) {
+      document.getElementById('aud-res').textContent = res;
+      document.getElementById('aud-meta').textContent = action + ' by ' + user;
+      document.getElementById('aud-prev').textContent = prev;
+      document.getElementById('aud-next').textContent = next;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,976 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moges Yimer Coffee Exporter — Rooted in Ethiopia. Grown for the World.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B21',
+        'pure-white': '#FFFFFF',
+        'warm-ivory': '#F7F4EC',
+        'muted-gold': '#C4A477',
+        'deep-charcoal': '#202B25',
+        'sage-green': '#708773',
+        'primary': '#102B21',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B352B',
+        'on-primary-container': '#CBEADA',
+        'secondary': '#C4A477',
+        'on-secondary': '#281800',
+        'secondary-text': '#745A33',
+        'tertiary': '#708773',
+        'on-tertiary': '#0A1D10',
+        'surface': '#FFFFFF',
+        'on-surface': '#202B25',
+        'surface-ivory': '#F7F4EC',
+        'on-surface-ivory': '#202B25',
+        'surface-container-low': '#F7F4EC',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E2D6',
+        'on-surface-variant': '#3E4943',
+        'outline': '#727974',
+        'outline-variant': '#D5D1C7',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#203525',
+        'on-success': '#D9F8E8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'ethiopic': ['"Noto Sans Ethiopic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'ethiopic-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- GLOBAL HEADER (Transparent over Hero, transitions to solid on scroll) -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-surface-enter border-b border-pure-white/15 bg-forest-green/90 text-pure-white">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-10 xl:px-page-margin-desktop h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-muted-gold">
+          <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25"></circle>
+          <path d="M14 5C10.5 9.5 10.5 18.5 14 23C17.5 18.5 17.5 9.5 14 5Z" stroke="currentColor" stroke-width="1.25"></path>
+          <path d="M14 6.5C14 11 12.5 14 14 21.5" stroke="currentColor" stroke-width="1.25"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg tracking-wide leading-none whitespace-nowrap" data-design-text-token="title-lg">MOGES YIMER</span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-muted-gold whitespace-nowrap" data-design-text-token="label-sm">Coffee Exporter</span>
+        </div>
+      </a>
+
+      <!-- Primary Navigation (Streamlined with Dropdowns) -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+        <a href="#top" class="font-label text-label-lg whitespace-nowrap hover:text-muted-gold transition-colors duration-state-change" data-i18n="nav_home" data-design-text-token="label-lg">Home</a>
+
+        <!-- Our Coffee Dropdown -->
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg whitespace-nowrap hover:text-muted-gold transition-colors duration-state-change" aria-haspopup="true">
+            <span data-i18n="nav_coffee" data-design-text-token="label-lg">Our Coffee</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="../product-catalog/ProductCatalog.html" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">All Green Coffee Lots</a>
+              <a href="../product-catalog/ProductCatalog.html#washed" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Washed Arabica</a>
+              <a href="../product-catalog/ProductCatalog.html#natural" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Natural Arabica</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Origins & Farm Dropdown -->
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg whitespace-nowrap hover:text-muted-gold transition-colors duration-state-change" aria-haspopup="true">
+            <span data-i18n="nav_farm" data-design-text-token="label-lg">Origins &amp; Farm</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="#about" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Southwestern Farm Story</a>
+              <a href="#origins" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Interactive Origin Map</a>
+              <a href="#quality" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Quality &amp; Processing</a>
+              <a href="#services" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Export Services</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buyer Center Dropdown -->
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg whitespace-nowrap hover:text-muted-gold transition-colors duration-state-change" aria-haspopup="true">
+            <span data-i18n="nav_buyer" data-design-text-token="label-lg">Buyer Center</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full pt-3 w-56">
+            <div class="bg-surface text-on-surface border border-outline-variant rounded-sm py-2">
+              <a href="#buyer-center" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Buyer Center Overview</a>
+              <a href="../request-sample/RequestSample.html" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Request a Sample</a>
+              <a href="#buyer-center" class="block px-4 py-2 font-body text-body-sm hover:bg-surface-ivory hover:text-primary" data-design-text-token="body-sm">Bulk Export RFQ</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#journal" class="font-label text-label-lg whitespace-nowrap hover:text-muted-gold transition-colors duration-state-change" data-i18n="nav_journal" data-design-text-token="label-lg">Journal</a>
+        <a href="#contact" class="font-label text-label-lg whitespace-nowrap hover:text-muted-gold transition-colors duration-state-change" data-i18n="nav_contact" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- English / Amharic Switcher -->
+        <div class="hidden sm:flex items-center border border-pure-white/25 rounded-sm overflow-hidden" id="lang-switcher">
+          <button type="button" onclick="setLanguage(&#39;en&#39;)" id="btn-lang-en" class="px-2.5 py-1.5 font-label text-label-sm bg-muted-gold text-on-secondary transition-colors duration-state-change" data-design-text-token="label-sm">EN</button>
+          <button type="button" onclick="setLanguage(&#39;am&#39;)" id="btn-lang-am" class="px-2.5 py-1.5 font-ethiopic text-label-sm text-pure-white hover:text-muted-gold transition-colors duration-state-change" data-design-text-token="label-sm">አማ</button>
+        </div>
+
+        <!-- Primary Header CTA -->
+        <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-secondary text-on-secondary hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap">
+          <span class="font-label text-label-lg" data-i18n="cta_quote" data-design-text-token="label-lg">Request a Quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- 1. CINEMATIC HERO SECTION (Plantation Backdrop + Cherry Vignette + Botanical Line Art) -->
+    <section class="relative bg-forest-green text-pure-white min-h-[820px] flex items-end pt-32 pb-20 overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2GE_DqX6LlEAJ42mUPIIBKNlaueXmMBrYp0P8wETdFsKc8F5GBf8-ekIJE23Rq90eCfLY6Mwuzy5k9Ln8H1Z9DyZBP5iaO9jUKrlZdQNdRVTptIvgz7szl4Qn7l3VwHvOqRL3ykF_-H-9hfzomjVL_j4U3yAyuggpeUBShkoBZ6jCWv-vqr6EzzykGAVDc4vUvIGarFbqHtUIxQVMkgLtNskGswzS8_8HWKF_cQG3oMFW8K928-GU_3USaXvt2Q14" alt="Misty Ethiopian highland coffee plantation at dawn with ripe red coffee cherries" class="absolute inset-0 w-full h-full object-cover opacity-40">
+      <div class="absolute inset-0 bg-forest-green/75"></div>
+
+      <!-- Organic Botanical Coffee Branch Line Art -->
+      <svg class="absolute left-8 top-28 w-44 h-44 text-muted-gold/20 pointer-events-none hidden lg:block" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M160 20C110 30 60 80 40 170" stroke="currentColor" stroke-width="1.2"></path>
+        <path d="M105 70C135 55 165 65 170 95C140 110 110 100 105 70Z" stroke="currentColor" stroke-width="1"></path>
+        <path d="M75 110C45 95 25 115 30 145C60 150 80 135 75 110Z" stroke="currentColor" stroke-width="1"></path>
+        <circle cx="95" cy="95" r="7" stroke="currentColor" stroke-width="1"></circle>
+        <circle cx="80" cy="85" r="6" stroke="currentColor" stroke-width="1"></circle>
+      </svg>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto w-full px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-end">
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-px bg-muted-gold"></span>
+            <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Ethiopian Specialty Green Coffee Exporter</span>
+          </div>
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-pure-white text-balance" data-i18n="hero_title" data-design-text-token="display-xl">
+            Rooted in Ethiopia. Grown for the World.
+          </h1>
+          <p class="font-body text-body-lg text-on-primary-container max-w-prose text-pretty" data-i18n="hero_sub" data-design-text-token="body-lg">
+            From our family-stewarded southwestern Ethiopian coffee farm and highland partner stations, we prepare traceable washed and natural Arabica lots for international roasters.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="../product-catalog/ProductCatalog.html" data-component-id="button-accent" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-7 py-3.5 rounded-sm bg-secondary text-on-secondary hover:opacity-90 transition-opacity duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Our Coffee</span>
+            </a>
+            <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-7 py-3.5 rounded-sm border border-pure-white/40 text-pure-white hover:border-muted-gold hover:text-muted-gold transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Request a Sample</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Editorial Foreground Coffee Cherry Vignette + Scroll Cue -->
+        <div class="col-span-12 lg:col-span-5 flex flex-col items-start lg:items-end gap-6">
+          <div class="w-full max-w-sm border border-pure-white/25 bg-primary-container/90 p-3 rounded-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmwY8_cj-ioii-Zk-_OVnrAugjqkoyZAZDHjye3vgFX6uMUpTtBpLcM4rUX43JaMULfrO6eezTNAh7cS9fmQbuak6Kp-TfFp0SNUaF4cxd33l0h8k3PM38amQ4AxMY_TGwFul-Z41oGHn9xsMK8J2xYS7U78q6OSAI1QWbAtGijR3shwMHCanmXSKpBS1ZsCuCwYc5Frb34HojfXDvogD7FbucbOUc4FV5cO13wfPdKiMQPYqN5_C17_FZh9MqGA" alt="Freshly harvested ripe Ethiopian coffee cherries" class="w-full aspect-[4/3] object-cover rounded-sm mb-3">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-label text-label-sm uppercase text-muted-gold" data-design-text-token="label-sm">Southwestern Highland Harvest</span>
+              <span class="font-ethiopic text-body-sm text-on-primary-container" data-design-text-token="body-sm">ሞገስ ይመር ቡና</span>
+            </div>
+          </div>
+          <a href="#trust-strip" class="inline-flex items-center gap-3 text-on-primary-container hover:text-muted-gold transition-colors duration-state-change">
+            <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Scroll to Discover</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">south</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BRAND VALUES AND TRUST INDICATORS -->
+    <section id="trust-strip" class="bg-surface border-b border-outline-variant py-12">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-12 gap-gutter-lg">
+        <div class="col-span-12 md:col-span-3 flex flex-col gap-1.5 border-r-0 md:border-r border-outline-variant pr-6">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Origin Heritage</span>
+          <p class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Direct Origin</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">[Editable: Established Year &amp; ECX / Export License Ref.]</p>
+        </div>
+        <div class="col-span-12 md:col-span-3 flex flex-col gap-1.5 border-r-0 md:border-r border-outline-variant pr-6">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Lot Integrity</span>
+          <p class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Lot Traceability</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Station-level separation from cherry reception to export bag.</p>
+        </div>
+        <div class="col-span-12 md:col-span-3 flex flex-col gap-1.5 border-r-0 md:border-r border-outline-variant pr-6">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Quality Control</span>
+          <p class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Cupping Lab</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pre-shipment physical grading and sensory verification.</p>
+        </div>
+        <div class="col-span-12 md:col-span-3 flex flex-col gap-1.5">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Global Trade</span>
+          <p class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">B2B Fulfillment</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">FOB Djibouti, CIF, and air-freight sample dispatch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPANY & SOUTHWESTERN FARM STORY (Editorial Split Layout) -->
+    <section id="about" class="bg-surface-ivory py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-6">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Southwestern Ethiopian Roots</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Stewardship from our southwestern Ethiopian farm to international roasteries.
+          </h2>
+          <p class="font-ethiopic text-ethiopic-md text-secondary-text" data-design-text-token="ethiopic-md">
+            ሞገስ ይመር ቡና ላኪ — ከደቡብ ምዕራብ ኢትዮጵያ ለዓለም ገበያ
+          </p>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            Anchored in Ethiopia’s southwestern coffee belt alongside partner washing stations across Yirgacheffe, Guji, and Sidama, Moges Yimer Coffee Exporter oversees selective red-cherry harvesting, raised-bed drying, dry-milling, and export logistics.
+          </p>
+          <div class="grid grid-cols-2 gap-4 border-t border-outline-variant pt-4">
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant">Own Farm Region</span>
+              <span class="font-title text-title-md text-on-surface">Southwestern Ethiopia [Editable: District]</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant">Farm Scale</span>
+              <span class="font-title text-title-md text-on-surface">[Editable: Hectares &amp; Capacity]</span>
+            </div>
+          </div>
+          <div class="pt-2">
+            <a href="#origins" class="inline-flex items-center gap-2 font-label text-label-lg text-primary border-b border-primary pb-1 hover:text-secondary-text hover:border-secondary-text transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Explore Our Origin Map</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-6">
+          <div class="border border-outline-variant rounded-sm overflow-hidden bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmwY8_cj-ioii-Zk-_OVnrAugjqkoyZAZDHjye3vgFX6uMUpTtBpLcM4rUX43JaMULfrO6eezTNAh7cS9fmQbuak6Kp-TfFp0SNUaF4cxd33l0h8k3PM38amQ4AxMY_TGwFul-Z41oGHn9xsMK8J2xYS7U78q6OSAI1QWbAtGijR3shwMHCanmXSKpBS1ZsCuCwYc5Frb34HojfXDvogD7FbucbOUc4FV5cO13wfPdKiMQPYqN5_C17_FZh9MqGA" alt="Ethiopian coffee producer hands sorting ripe red Arabica cherries" class="w-full aspect-[4/3] object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED COFFEE COLLECTION WITH PREMIUM PRODUCT CARDS -->
+    <section class="bg-surface py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-outline-variant pb-6">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Current Harvest Offerings</span>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Featured Green Coffee Lots</h2>
+          </div>
+          <a href="../product-catalog/ProductCatalog.html" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-secondary-text transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">View Full Catalog</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden border-b border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzWKTXkCuqOiIkusd4OMAUKBblLZV8pgrVeK6LYGzaKuaAOUDiH7VWSOj3ZETcDPOEvZMKf-MiKJN6al7i6Kj7ddmRoEnI4roHg3hOmPwUnRGf1r96hvgnp2iMY2D15KEancHCyoezqTE_KdJ31q2l-9JKsbSO5r03FoPnluAhlgoYjlaIyPNKAQ6XhD18xDju-f2q8gSETtFY8y6ttNfUEOjlZX36b2XBdx7SKs_8dx4rljLD_-xACPL2isjVp9s" alt="Yirgacheffe Washed Grade 1 green coffee beans" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6 pb-4 border-b border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-secondary-text uppercase" data-design-text-token="label-md">Yirgacheffe · [Editable: Grade]</span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-success text-on-success font-label text-label-sm uppercase shrink-0" data-design-text-token="label-sm">[Editable: Status]</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Gedeb Worka Washed</h3>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <span class="block font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Process</span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Washed</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Altitude</span>
+                    <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">1,950–2,150 m</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Illustrative Notes: White jasmine, Meyer lemon, black tea.
+                </p>
+              </div>
+            </div>
+            <footer class="p-6 pt-0 flex items-center gap-3">
+              <a href="../product-detail/ProductDetail.html" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+              </a>
+              <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-sm border border-primary text-primary hover:bg-surface-ivory transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Sample</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden border-b border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy9qpq0cSAJsoCWCw-8Uq86T7fhjsF1wn2MFfriDLZzAELPaxgx2G2wkY-d0U4OwAPXcIkPOAonUVGDg1AfG7K94Z2tQpd8RD-riffI5ODgZoPoI2fTbbRo_Ne4yw8WVs242jkvYuXGVH-8OFmLMK9clYqbnQNfiwJfuBzuqWIEXoNMXfMhA78rePAG-25NP11e2zW5xh9gnGE7CBxEZ8mKjyUmfTTcmFm4cRVu0ymSf8_NkV1kZpIXQg" alt="Guji Hambela Natural coffee cherries drying on raised beds" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6 pb-4 border-b border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-secondary-text uppercase" data-design-text-token="label-md">Guji Zone · [Editable: Grade]</span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-success text-on-success font-label text-label-sm uppercase shrink-0" data-design-text-token="label-sm">[Editable: Status]</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Hambela Wamena Natural</h3>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <span class="block font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Process</span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Sun-Dried Natural</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Altitude</span>
+                    <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">2,050–2,250 m</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Illustrative Notes: Sun-ripened peach, wild berry, bergamot, cocoa.
+                </p>
+              </div>
+            </div>
+            <footer class="p-6 pt-0 flex items-center gap-3">
+              <a href="../product-detail/ProductDetail.html" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+              </a>
+              <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-sm border border-primary text-primary hover:bg-surface-ivory transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Sample</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden border-b border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP4WBrnKF6jAszu7XTXQ4F62LmXNP9dI7HD7SBx8J4aZBw56Nx03LitOpdQkYxNPMiWIeIRjdodTJhn5cYcGDl3HY0iCIy9HpYEfVe3unkIzkissarOUtIcHFKOvzmk_4mJywVrv7K63Xm286fodi2BRlLp8nQeIFZkA9xOnlkoz5MKnZWJ1hFAtgFg7HH8XUPHqETu6w2IeDx5sY7HdQIfTKa7c-MBnvHtUFBuj779bE750TGAMJGWwjN" alt="Sidama Bensa Grade 1 green coffee beans in sample tray" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6 pb-4 border-b border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-secondary-text uppercase" data-design-text-token="label-md">Sidama · [Editable: Grade]</span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm uppercase shrink-0" data-design-text-token="label-sm">[Editable: Status]</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Bensa Daye Washed</h3>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <span class="block font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Process</span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Washed</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Altitude</span>
+                    <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">1,850–2,100 m</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Illustrative Notes: Sweet tangerine, lemongrass, cane sugar.
+                </p>
+              </div>
+            </div>
+            <footer class="p-6 pt-0 flex items-center gap-3">
+              <a href="../product-detail/ProductDetail.html" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+              </a>
+              <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-sm border border-primary text-primary hover:bg-surface-ivory transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Sample</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE ETHIOPIAN COFFEE ORIGIN MAP & FARM INTRODUCTION -->
+    <section id="origins" class="bg-forest-green text-pure-white py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-6">
+          <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Interactive Origin Map</span>
+          <h2 class="font-headline text-headline-md text-pure-white text-balance" data-design-text-token="headline-md">
+            Ethiopian Highland Coffee Terroirs
+          </h2>
+          <p class="font-body text-body-md text-on-primary-container text-pretty" data-design-text-token="body-md">
+            Select a coffee-growing region on the map to inspect altitude, harvest window, and typical sensory character.
+          </p>
+
+          <!-- Interactive Region Selector Buttons + Detail Card -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectOrigin(&#39;southwest&#39;)" id="map-btn-southwest" class="px-3.5 py-2 rounded-sm bg-muted-gold text-on-secondary font-label text-label-md">Southwestern (Farm)</button>
+            <button type="button" onclick="selectOrigin(&#39;yirgacheffe&#39;)" id="map-btn-yirgacheffe" class="px-3.5 py-2 rounded-sm border border-pure-white/30 text-pure-white hover:border-muted-gold font-label text-label-md">Yirgacheffe</button>
+            <button type="button" onclick="selectOrigin(&#39;guji&#39;)" id="map-btn-guji" class="px-3.5 py-2 rounded-sm border border-pure-white/30 text-pure-white hover:border-muted-gold font-label text-label-md">Guji Zone</button>
+            <button type="button" onclick="selectOrigin(&#39;sidama&#39;)" id="map-btn-sidama" class="px-3.5 py-2 rounded-sm border border-pure-white/30 text-pure-white hover:border-muted-gold font-label text-label-md">Sidama</button>
+          </div>
+
+          <div class="bg-primary-container border border-pure-white/20 rounded-sm p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4">
+              <h3 id="origin-title" class="font-headline text-headline-sm text-muted-gold">Southwestern Ethiopia (Limu / Jimma / Kaffa)</h3>
+              <span id="origin-alt" class="font-label text-label-sm uppercase text-on-primary-container tabular-nums">1,750–2,050 m</span>
+            </div>
+            <p id="origin-desc" class="font-body text-body-sm text-on-primary-container">
+              Home to Moges Yimer’s heritage farm operations. Forest-shaded Arabica yielding balanced sweetness, warm spice, and sweet citrus. [Editable: Verified Farm District]
+            </p>
+            <a href="../product-catalog/ProductCatalog.html" class="inline-flex items-center gap-1 font-label text-label-md text-muted-gold hover:underline self-start">
+              <span>View Lots from this Region</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Map of Ethiopia -->
+        <div class="col-span-12 lg:col-span-6">
+          <div class="bg-primary-container/60 border border-pure-white/20 rounded-sm p-6 flex flex-col items-center">
+            <svg viewBox="0 0 420 340" class="w-full max-w-md" role="img" aria-label="Interactive map of Ethiopian coffee growing regions">
+              <!-- Simplified stylized outline of Ethiopia -->
+              <path d="M120,40 L210,30 L270,85 L370,130 L340,210 L265,245 L210,295 L130,275 L70,220 L55,140 L90,85 Z" fill="#102B21" stroke="#C4A477" stroke-width="1.5"></path>
+              <!-- Addis Ababa Reference -->
+              <circle cx="195" cy="155" r="4" fill="#FFFFFF"></circle>
+              <text x="204" y="159" fill="#FFFFFF" font-size="11" font-family="Manrope, sans-serif">Addis Ababa</text>
+              <!-- Interactive Origin Pins -->
+              <g onclick="selectOrigin(&#39;southwest&#39;)" class="cursor-pointer">
+                <circle cx="120" cy="190" r="9" fill="#C4A477"></circle>
+                <text x="68" y="212" fill="#C4A477" font-size="11" font-weight="600" font-family="Manrope, sans-serif">Southwest</text>
+              </g>
+              <g onclick="selectOrigin(&#39;sidama&#39;)" class="cursor-pointer">
+                <circle cx="190" cy="218" r="8" fill="#708773" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="155" y="236" fill="#CBEADA" font-size="11" font-family="Manrope, sans-serif">Sidama</text>
+              </g>
+              <g onclick="selectOrigin(&#39;yirgacheffe&#39;)" class="cursor-pointer">
+                <circle cx="182" cy="246" r="8" fill="#708773" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="115" y="256" fill="#CBEADA" font-size="11" font-family="Manrope, sans-serif">Yirgacheffe</text>
+              </g>
+              <g onclick="selectOrigin(&#39;guji&#39;)" class="cursor-pointer">
+                <circle cx="218" cy="252" r="8" fill="#708773" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="230" y="256" fill="#CBEADA" font-size="11" font-family="Manrope, sans-serif">Guji</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE FARM-TO-EXPORT TIMELINE (Updates Image + Description Together) -->
+    <section class="bg-surface-ivory py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-10">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Origin to Port Workflow</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">From Cultivation to International Export</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3" role="tablist" aria-label="Coffee Journey Stages">
+          <button type="button" onclick="selectJourneyStep(0)" id="journey-tab-0" class="text-left p-4 rounded-sm border border-primary bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm uppercase text-muted-gold" data-design-text-token="label-sm">Step 01</span>
+            <span class="block font-title text-title-md mt-1" data-design-text-token="title-md">Cultivation</span>
+          </button>
+          <button type="button" onclick="selectJourneyStep(1)" id="journey-tab-1" class="text-left p-4 rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm uppercase text-secondary-text" data-design-text-token="label-sm">Step 02</span>
+            <span class="block font-title text-title-md mt-1" data-design-text-token="title-md">Harvesting</span>
+          </button>
+          <button type="button" onclick="selectJourneyStep(2)" id="journey-tab-2" class="text-left p-4 rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm uppercase text-secondary-text" data-design-text-token="label-sm">Step 03</span>
+            <span class="block font-title text-title-md mt-1" data-design-text-token="title-md">Processing</span>
+          </button>
+          <button type="button" onclick="selectJourneyStep(3)" id="journey-tab-3" class="text-left p-4 rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm uppercase text-secondary-text" data-design-text-token="label-sm">Step 04</span>
+            <span class="block font-title text-title-md mt-1" data-design-text-token="title-md">Cupping &amp; Grading</span>
+          </button>
+          <button type="button" onclick="selectJourneyStep(4)" id="journey-tab-4" class="text-left p-4 rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm uppercase text-secondary-text" data-design-text-token="label-sm">Step 05</span>
+            <span class="block font-title text-title-md mt-1" data-design-text-token="title-md">Global Export</span>
+          </button>
+        </div>
+
+        <div id="journey-panel" class="bg-surface border border-outline-variant rounded-sm p-8 grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-12 lg:col-span-5">
+            <img id="journey-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCmcu-gDJ3nlEs4MsggWoqNArVedDR2C6gc4DQ2n-Xp8KNyyagk-dfNsGp7u03dFKBe0lTDtU7w0mTQAAI4hBle7fcrrS71ZjdrwIE1wxoK8SZwRfcLW8atDfNOyHSHpYbHjkKjkq8EEruq9o-S01uSpvJlmjIebNDxOYYP-92MtkKNLV4YBRetadvJf0dLjwKHiyFbhr_G8xp3Z3QSmxCzM1TpqVeZGl5LGRJAUWNiqFJllud3JQzVlptzmW4" alt="Shade-grown Ethiopian coffee highland farm" class="w-full aspect-[4/3] object-cover rounded-sm border border-outline-variant">
+          </div>
+          <div class="col-span-12 lg:col-span-7 flex flex-col gap-4">
+            <span id="journey-eyebrow" class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Stage 01 · Highland Agroforestry</span>
+            <h3 id="journey-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Shade-Grown Heirloom Cultivation</h3>
+            <p id="journey-desc" class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Indigenous Ethiopian Arabica varieties thrive under native forest canopy between 1,750m and 2,250m, slowing cherry maturation to concentrate natural sugars and complex aromatics.
+            </p>
+            <div class="pt-2">
+              <a href="../product-catalog/ProductCatalog.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-sm border border-primary text-primary hover:bg-surface-ivory transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Lots by Process</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. QUALITY ASSURANCE AND PROCESSING -->
+    <section id="quality" class="bg-surface py-section-lg border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-12 lg:col-span-6">
+          <div class="border border-outline-variant rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrALmwV5uHJV2b6cqBPd5zL2cMImkyUaU7w1APrqouIVtZx3CR5xXw53bFX8E9ijj9n1bft4HazddcWHrpxf-hdhKN5PRAmdUOqZtprbRyS1bij8eI-S7wT8_Y9YnqVCza8c9uJ1ynly7aShSoRyt7w6386Z_PPQhh58Mj0gy8KeYC1Rm0lj-EAMknSgpXBJc-4NLt90Jj8i8_TimPmBYsZ0vH8lxI0dUnGO4_6VqPCLAcyVHui5yAouibRV2Q" alt="Moges Yimer quality control cupping laboratory in Addis Ababa" class="w-full aspect-[4/3] object-cover">
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-6">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Quality &amp; Processing</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Rigorous physical grading and sensory calibration.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Every lot undergoes multi-stage optical and hand-sorting, moisture verification (10.5%–11.5%), water activity checks, and blind cupping in our Addis Ababa laboratory before export approval.
+          </p>
+          <div class="grid grid-cols-2 gap-4 border-t border-outline-variant pt-5">
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Target Moisture</span>
+              <span class="font-headline text-headline-sm text-primary tabular-nums" data-design-text-token="headline-sm">10.5% – 11.5%</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Export Grades</span>
+              <span class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Grade 1 &amp; Grade 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. EXPORT SERVICES AND GLOBAL TRADE -->
+    <section id="services" class="bg-surface-ivory py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-8">
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Export Services</span>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">End-to-End B2B Export Execution</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-surface border border-outline-variant rounded-sm p-6 flex flex-col gap-2">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">inventory_2</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Custom Milling &amp; Packaging</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">60kg jute sacks with GrainPro hermetic liners, 30kg vacuum packs, or custom lot stenciling.</p>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-sm p-6 flex flex-col gap-2">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">description</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Export Documentation</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ICO Certificate of Origin, Phytosanitary Certificate, Bill of Lading, and commercial invoices.</p>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-sm p-6 flex flex-col gap-2">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">directions_boat</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Sea &amp; Air Logistics</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">FCL/LCL ocean freight via Djibouti Port and DHL/air cargo for urgent roastery lots.</p>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-sm p-6 flex flex-col gap-2">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">verified</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Pre-Shipment Samples</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PSS dispatch prior to container stuffing so your QA team approves every lot.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-5">
+          <div class="border border-outline-variant rounded-sm overflow-hidden bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvq_6QXxoskbG_AVJTWBwKqYZqyRbNkct5aUrvDntwjSnyozXw0WaH8u9VlrPxJdpyQGq7UMSbF60slEKz_WOWgVizw_vknEjLgAObA3yllFtvhBwrL-gMOdPdWtjSHzM8l3KqKdQ4jxgBKLMzw0XNRwqEWBOlceugYGTkaG8xR_3lMiOeNDfeQ12ZkpxptyELw7FOpruYQUNO8lDlj8BRuXQdgozeq0Cnxfh3CooXZChfZ3DPr0sHc_Q" alt="Stacked 60kg Ethiopian green coffee jute export bags in warehouse" class="w-full aspect-[4/3] object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SUSTAINABILITY AND RESPONSIBLE SOURCING -->
+    <section class="bg-forest-green text-pure-white py-section-md">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-lg items-center">
+        <div class="col-span-12 lg:col-span-4">
+          <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Responsible Sourcing</span>
+          <h2 class="font-headline text-headline-sm text-pure-white mt-2" data-design-text-token="headline-sm">Stewardship of Land &amp; Growers</h2>
+        </div>
+        <div class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="border-t border-pure-white/20 pt-4">
+            <h3 class="font-headline text-headline-sm text-muted-gold mb-2" data-design-text-token="headline-sm">Biodiversity</h3>
+            <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Supporting traditional shade-tree cultivation that preserves highland forest cover.</p>
+          </div>
+          <div class="border-t border-pure-white/20 pt-4">
+            <h3 class="font-headline text-headline-sm text-muted-gold mb-2" data-design-text-token="headline-sm">Water Stewardship</h3>
+            <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Promoting eco-pulping and responsible wastewater filtration at partner washing stations.</p>
+          </div>
+          <div class="border-t border-pure-white/20 pt-4">
+            <h3 class="font-headline text-headline-sm text-muted-gold mb-2" data-design-text-token="headline-sm">Long-Term Trade</h3>
+            <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Transparent multi-harvest relationships with producers and washing station teams.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. BUYER CENTER: REQUEST SAMPLE AND BULK EXPORT -->
+    <section id="buyer-center" class="bg-surface py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-10">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">B2B Buyer Center</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Start Your Import Partnership</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="bg-surface-ivory border border-outline-variant rounded-sm p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">For Roasters &amp; Importers</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Request Green Coffee Samples</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Evaluate current-crop washed and natural lots in your own cupping lab. Select up to 5 lots per dispatch with full technical spec sheets.
+              </p>
+            </div>
+            <div>
+              <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-6 py-3 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Request a Sample</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-surface-ivory border border-outline-variant rounded-sm p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Commercial Volume</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bulk Export Quotation (RFQ)</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Reserve full-container (FCL) or consolidated (LCL) shipments under FOB Djibouti or CIF terms with tailored packaging and delivery schedules.
+              </p>
+            </div>
+            <div>
+              <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-sm border border-primary text-primary hover:bg-surface transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Request Bulk Quote</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. LATEST JOURNAL ARTICLES AND HARVEST UPDATES -->
+    <section id="journal" class="bg-surface-ivory py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-6">
+          <div>
+            <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Field Notes &amp; Harvest Reports</span>
+            <h2 class="font-headline text-headline-lg text-on-surface mt-1" data-design-text-token="headline-lg">From the Journal</h2>
+          </div>
+          <a href="#journal" class="font-label text-label-lg text-primary hover:text-secondary-text" data-design-text-token="label-lg">All Articles</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiNsWMY2a7JdyQkjUE_GC-74TVLkEIY6IXem5zTRLNgAs3DUG5i0q16j3HLXwCWXIvYtVXkqTWpGwQk81vtOHztSjSC84AwO3hi8KbXujziPkDuA2v6pa6q6KtvoHgoN-NR9qt586U870d3Fr3lWpaOj85ZA7EvcqI5nKtPNtzC633Tm5WGV1DO2YddcOlJ7fwDjOjmp3QvU04JDiAC6gzgIdETfs2j6CYxIlWvZBGzONBdIAQNtdPqV1JErLFvQ" alt="Coffee drying on raised beds in Ethiopian highlands" class="w-full aspect-[16/9] object-cover border-b border-outline-variant">
+            <div class="p-6 flex flex-col gap-2">
+              <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Harvest Update</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">2026/27 Highland Harvest Outlook: Flowering &amp; Moisture</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Early rainfall patterns across Gedeb and Hambela point to steady cherry development.</p>
+            </div>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-sm p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Processing</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Raised-Bed Drying Protocols for Natural Grade 1 Lots</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">How thin-layer cherry turning prevents over-fermentation and preserves clean fruit clarity.</p>
+            </div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">5 Min Read</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-sm p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md uppercase text-secondary-text" data-design-text-token="label-md">Export Guide</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Navigating Ethiopian Green Coffee Shipping Schedules</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">A practical timeline for sample approval, ECX clearance, and Port of Djibouti vessel booking.</p>
+            </div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">4 Min Read</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FINAL CONTACT CTA -->
+    <section id="contact" class="bg-forest-green text-pure-white py-section-lg border-b border-pure-white/15">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Direct Export Desk</span>
+          <h2 class="font-headline text-headline-lg text-pure-white text-balance" data-design-text-token="headline-lg">
+            Ready to source Ethiopian green coffee for your next roast?
+          </h2>
+          <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">
+            Connect with our Addis Ababa export team for current offer sheets, spot availability, or custom sample boxes.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="../request-sample/RequestSample.html" class="inline-flex items-center justify-center px-7 py-3.5 rounded-sm bg-secondary text-on-secondary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Request a Quote</span>
+          </a>
+          <a href="../product-catalog/ProductCatalog.html" class="inline-flex items-center justify-center px-7 py-3.5 rounded-sm border border-pure-white/40 text-pure-white hover:border-muted-gold hover:text-muted-gold transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Browse Coffee Catalog</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. GLOBAL FOOTER -->
+  <footer class="bg-forest-green text-pure-white pt-16 pb-10">
+    <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-lg pb-12 border-b border-pure-white/15">
+      <div class="col-span-12 lg:col-span-4 flex flex-col gap-4 pr-6">
+        <span class="font-headline text-headline-sm text-pure-white" data-design-text-token="headline-sm">Moges Yimer Coffee Exporter</span>
+        <p class="font-body text-body-sm text-on-primary-container max-w-sm" data-design-text-token="body-sm">
+          Rooted in Ethiopia. Grown for the World. Dedicated to transparent sourcing, careful processing, and reliable international green coffee export.
+        </p>
+        <p class="font-body text-body-sm text-muted-gold" data-design-text-token="body-sm">
+          [Editable: Addis Ababa Office Address, Sub-city, Ethiopia]<br>
+          [Editable: export@mogesyimercoffee.com · +251 11 000 0000]
+        </p>
+      </div>
+
+      <div class="col-span-6 md:col-span-3 lg:col-span-2 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Navigation</span>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-on-primary-container">
+          <li><a href="#top" class="hover:text-pure-white">Home</a></li>
+          <li><a href="#about" class="hover:text-pure-white">About Us</a></li>
+          <li><a href="#origins" class="hover:text-pure-white">Coffee Origins</a></li>
+          <li><a href="#quality" class="hover:text-pure-white">Quality &amp; Processing</a></li>
+          <li><a href="#journal" class="hover:text-pure-white">Journal</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-6 md:col-span-3 lg:col-span-2 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Coffee Lots</span>
+        <ul class="flex flex-col gap-2 font-body text-body-sm text-on-primary-container">
+          <li><a href="../product-catalog/ProductCatalog.html" class="hover:text-pure-white">All Green Arabica</a></li>
+          <li><a href="../product-catalog/ProductCatalog.html" class="hover:text-pure-white">Washed Lots</a></li>
+          <li><a href="../product-catalog/ProductCatalog.html" class="hover:text-pure-white">Natural Lots</a></li>
+          <li><a href="../request-sample/RequestSample.html" class="hover:text-pure-white">Request a Sample</a></li>
+          <li><a href="#buyer-center" class="hover:text-pure-white">Bulk Export RFQ</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase text-muted-gold" data-design-text-token="label-md">Harvest &amp; Offer Updates</span>
+        <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">
+          Receive seasonal Ethiopian harvest dispatches and fresh-crop availability sheets.
+        </p>
+        <form onsubmit="event.preventDefault(); document.getElementById(&#39;newsletter-msg&#39;).classList.remove(&#39;hidden&#39;);" class="flex gap-2">
+          <input type="email" required placeholder="buyer@roastery.com" aria-label="Email for harvest updates" class="flex-1 px-4 py-2.5 rounded-sm bg-primary-container border border-pure-white/25 text-pure-white placeholder:text-on-primary-container/60 font-body text-body-sm focus:border-muted-gold focus:ring-0">
+          <button type="submit" class="px-4 py-2.5 rounded-sm bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90">Subscribe</button>
+        </form>
+        <p id="newsletter-msg" class="hidden font-body text-body-sm text-muted-gold" role="status">Thank you. You are subscribed to seasonal offer updates.</p>
+      </div>
+    </div>
+
+    <div class="max-w-[1440px] mx-auto px-page-margin-desktop pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-primary-container">
+      <span>© 2026 Moges Yimer Coffee Exporter. All rights reserved.</span>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-pure-white">Privacy Policy</a>
+        <a href="#" class="hover:text-pure-white">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll transition
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('site-header');
+      if (window.scrollY > 40) {
+        header.classList.remove('bg-forest-green/90', 'text-pure-white', 'border-pure-white/15');
+        header.classList.add('bg-surface', 'text-on-surface', 'border-outline-variant');
+      } else {
+        header.classList.add('bg-forest-green/90', 'text-pure-white', 'border-pure-white/15');
+        header.classList.remove('bg-surface', 'text-on-surface', 'border-outline-variant');
+      }
+    });
+
+    // Interactive Ethiopian Origin Map
+    const originRegions = {
+      southwest: {
+        title: 'Southwestern Ethiopia (Limu / Jimma / Kaffa)',
+        alt: '1,750–2,050 m',
+        desc: 'Home to Moges Yimer’s heritage farm operations. Forest-shaded Arabica yielding balanced sweetness, warm spice, and sweet citrus. [Editable: Verified Farm District]'
+      },
+      yirgacheffe: {
+        title: 'Yirgacheffe (Gedeb / Kochere)',
+        alt: '1,900–2,150 m',
+        desc: 'High-elevation washed and natural smallholder lots known for white floral aromatics, bergamot, and brisk citrus clarity. [Editable: Partner Washing Stations]'
+      },
+      guji: {
+        title: 'Guji Zone (Hambela / Shakiso)',
+        alt: '2,000–2,250 m',
+        desc: 'Elevated red-clay highlands producing expressive sun-dried naturals and crisp washed coffees with stone fruit and berry notes. [Editable: Partner Stations]'
+      },
+      sidama: {
+        title: 'Sidama (Bensa / Daye)',
+        alt: '1,850–2,100 m',
+        desc: 'Lush southern highlands yielding structured washed lots with sweet tangerine, lemongrass, and clean cane-sugar finish. [Editable: Partner Stations]'
+      }
+    };
+
+    function selectOrigin(region) {
+      const data = originRegions[region];
+      if (!data) return;
+      document.getElementById('origin-title').textContent = data.title;
+      document.getElementById('origin-alt').textContent = data.alt;
+      document.getElementById('origin-desc').textContent = data.desc;
+      ['southwest', 'yirgacheffe', 'guji', 'sidama'].forEach(key => {
+        const btn = document.getElementById('map-btn-' + key);
+        if (!btn) return;
+        if (key === region) {
+          btn.className = 'px-3.5 py-2 rounded-sm bg-muted-gold text-on-secondary font-label text-label-md';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-sm border border-pure-white/30 text-pure-white hover:border-muted-gold font-label text-label-md';
+        }
+      });
+    }
+
+    // Interactive Journey Tabs (updates image and description together)
+    const journeySteps = [
+      {
+        eyebrow: 'Stage 01 · Highland Agroforestry',
+        title: 'Shade-Grown Heirloom Cultivation',
+        desc: 'Indigenous Ethiopian Arabica varieties thrive under native forest canopy between 1,750m and 2,250m, slowing cherry maturation to concentrate natural sugars and complex aromatics.',
+        img: 'origin_highland_farm.jpg',
+        alt: 'Shade-grown Ethiopian coffee highland farm'
+      },
+      {
+        eyebrow: 'Stage 02 · Selective Picking',
+        title: 'Hand-Harvested Ripe Cherries',
+        desc: 'Pickers selectively harvest only deep-crimson ripe cherries across multiple passes during the October–January harvest window, followed by visual sorting at reception.',
+        img: 'intro_coffee_cherries.jpg',
+        alt: 'Hand-harvested ripe red Ethiopian coffee cherries'
+      },
+      {
+        eyebrow: 'Stage 03 · Washed & Natural',
+        title: 'Precision Wet & Dry Milling',
+        desc: 'Cherries are either pulped, fermented, and washed in clean mountain water or slow-dried whole on raised African beds for 15–22 days until target moisture is reached.',
+        img: 'journal_harvest_drying.jpg',
+        alt: 'Coffee drying on raised African beds in Ethiopia'
+      },
+      {
+        eyebrow: 'Stage 04 · Addis Ababa Lab',
+        title: 'Cupping & Export Grading',
+        desc: 'Every parchment and green lot is moisture-tested, screen-graded, and cupped blind by trained tasters prior to export contract allocation.',
+        img: 'quality_cupping_lab.jpg',
+        alt: 'Quality control cupping laboratory in Addis Ababa'
+      },
+      {
+        eyebrow: 'Stage 05 · Port of Djibouti',
+        title: 'Container Loading & Global Dispatch',
+        desc: 'Milled green beans are packed in 60kg jute bags with hermetic liners, cleared with full phytosanitary and ICO documentation, and shipped globally.',
+        img: 'export_jute_bags.jpg',
+        alt: 'Export-ready 60kg Ethiopian green coffee jute bags'
+      }
+    ];
+
+    function selectJourneyStep(index) {
+      journeySteps.forEach((_, i) => {
+        const tab = document.getElementById('journey-tab-' + i);
+        if (i === index) {
+          tab.className = 'text-left p-4 rounded-sm border border-primary bg-primary text-on-primary transition-colors duration-state-change';
+        } else {
+          tab.className = 'text-left p-4 rounded-sm border border-outline-variant bg-surface text-on-surface hover:border-primary transition-colors duration-state-change';
+        }
+      });
+      const step = journeySteps[index];
+      document.getElementById('journey-eyebrow').textContent = step.eyebrow;
+      document.getElementById('journey-title').textContent = step.title;
+      document.getElementById('journey-desc').textContent = step.desc;
+      const imgEl = document.getElementById('journey-img');
+      if (imgEl) {
+        imgEl.src = '../../images/' + step.img;
+        imgEl.alt = step.alt;
+      }
+    }
+
+    // Bilingual EN / AM Switcher
+    const translations = {
+      en: {
+        hero_title: 'Rooted in Ethiopia. Grown for the World.',
+        hero_sub: 'Direct-origin washed and natural Ethiopian Arabica coffees sourced from highland producers, milled with precision, and exported to international roasters and importers.',
+        cta_quote: 'Request a Quote'
+      },
+      am: {
+        hero_title: 'መሠረቱ ኢትዮጵያ። ለዓለም የበቀለ።',
+        hero_sub: 'ከኢትዮጵያ ከፍተኛ ቦታዎች የተመረጡ የታጠቡና የተፈጥሮ አረቢካ ቡናዎች፣ በጥራት ተዘጋጅተው ለዓለም አቀፍ ገዢዎች የሚቀርቡ።',
+        cta_quote: 'ዋጋ ይጠይቁ'
+      }
+    };
+
+    function setLanguage(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnAm = document.getElementById('btn-lang-am');
+      if (lang === 'am') {
+        btnAm.classList.add('bg-muted-gold', 'text-on-secondary');
+        btnEn.classList.remove('bg-muted-gold', 'text-on-secondary');
+      } else {
+        btnEn.classList.add('bg-muted-gold', 'text-on-secondary');
+        btnAm.classList.remove('bg-muted-gold', 'text-on-secondary');
+      }
+    }
+  </script>
+
+
+</body></html>

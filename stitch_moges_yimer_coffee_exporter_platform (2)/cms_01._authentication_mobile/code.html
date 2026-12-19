@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication (Mobile) — Moges Yimer CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#16865D",
+        "on-primary": "#FFFFFF",
+        "primary-hover": "#126E4C",
+        "primary-soft": "#E8F5EF",
+        "primary-text": "#0F6646",
+        sidebar: "#102B21",
+        "sidebar-hover": "#193D30",
+        "sidebar-active": "#16865D",
+        "on-sidebar": "#FFFFFF",
+        "on-sidebar-muted": "#A7C4B8",
+        surface: "#FFFFFF",
+        "surface-muted": "#F5F7FA",
+        "surface-subtle": "#EDF1F5",
+        "on-surface": "#17212B",
+        "secondary-text": "#475569",
+        outline: "#E2E8F0",
+        "outline-strong": "#CBD5E1",
+        info: "#2563EB",
+        "info-soft": "#EFF6FF",
+        warning: "#D97706",
+        "warning-text": "#B45309",
+        "warning-soft": "#FFFBEB",
+        error: "#DC2626",
+        "error-soft": "#FEF2F2"
+      },
+      fontFamily: {
+        display: ["Inter", "Manrope", "sans-serif"],
+        headline: ["Inter", "Manrope", "sans-serif"],
+        title: ["Inter", "Manrope", "sans-serif"],
+        body: ["Inter", "Manrope", "sans-serif"],
+        label: ["Inter", "Manrope", "sans-serif"],
+        ethiopic: ["Noto Sans Ethiopic", "sans-serif"]
+      },
+      fontSize: {
+        "display-md": ["28px", { lineHeight: "36px", letterSpacing: "-0.4px", fontWeight: "600" }],
+        "headline-lg": ["22px", { lineHeight: "30px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-md": ["18px", { lineHeight: "26px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "title-md": ["15px", { lineHeight: "22px", fontWeight: "600" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.2px", fontWeight: "600" }],
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.5px", fontWeight: "600" }],
+        "ethiopic-md": ["14px", { lineHeight: "22px", fontWeight: "500" }]
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-muted text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- MOBILE STATE BAR -->
+  <div class="bg-surface border-b border-outline px-4 py-2.5 flex items-center gap-2 overflow-x-auto" role="tablist" aria-label="Mobile auth states">
+    <button type="button" onclick="showMAuth(&#39;login&#39;, this)" class="mauth-tab px-2.5 py-1 rounded-lg bg-primary text-on-primary font-label text-label-md whitespace-nowrap shrink-0">Login</button>
+    <button type="button" onclick="showMAuth(&#39;error&#39;, this)" class="mauth-tab px-2.5 py-1 rounded-lg bg-surface-muted border border-outline text-secondary-text font-label text-label-md whitespace-nowrap shrink-0">Error</button>
+    <button type="button" onclick="showMAuth(&#39;2fa&#39;, this)" class="mauth-tab px-2.5 py-1 rounded-lg bg-surface-muted border border-outline text-secondary-text font-label text-label-md whitespace-nowrap shrink-0">2FA</button>
+    <button type="button" onclick="showMAuth(&#39;forgot&#39;, this)" class="mauth-tab px-2.5 py-1 rounded-lg bg-surface-muted border border-outline text-secondary-text font-label text-label-md whitespace-nowrap shrink-0">Reset</button>
+    <button type="button" onclick="showMAuth(&#39;expired&#39;, this)" class="mauth-tab px-2.5 py-1 rounded-lg bg-surface-muted border border-outline text-secondary-text font-label text-label-md whitespace-nowrap shrink-0">Expired</button>
+  </div>
+
+  <main class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-[358px] bg-surface border border-outline rounded-xl shadow-sm overflow-hidden">
+      <div class="bg-sidebar text-on-sidebar px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">MY</span>
+          <div>
+            <span class="font-title text-title-md block leading-tight">Moges Yimer</span>
+            <span class="font-label text-label-sm text-on-sidebar-muted">CMS Admin</span>
+          </div>
+        </div>
+        <a href="../homepage-mobile/HomepageMobile.html" class="font-label text-label-sm text-on-sidebar-muted">Public Site</a>
+      </div>
+
+      <!-- 1. LOGIN -->
+      <div id="mauth-login" class="mauth-panel p-5 flex flex-col gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Sign in</h1>
+          <p class="font-body text-body-sm text-secondary-text mt-0.5">Access coffee lots, pages, and buyer inquiries.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); window.location.href=&#39;../cms-dashboard-mobile/CmsDashboardMobile.html&#39;;" class="flex flex-col gap-3.5">
+          <div>
+            <label for="m-email" class="block font-label text-label-md text-on-surface mb-1">Work Email</label>
+            <input id="m-email" type="email" required value="admin@mogesyimercoffee.com" class="w-full rounded-lg border-outline bg-surface font-body text-body-md">
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="m-pass" class="font-label text-label-md text-on-surface">Password</label>
+              <button type="button" onclick="showMAuth(&#39;forgot&#39;)" class="font-label text-label-md text-primary-text">Forgot?</button>
+            </div>
+            <input id="m-pass" type="password" required value="••••••••••••" class="w-full rounded-lg border-outline bg-surface font-body text-body-md">
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-label text-body-md font-semibold">Sign In</button>
+        </form>
+      </div>
+
+      <!-- 2. VALIDATION ERROR -->
+      <div id="mauth-error" class="mauth-panel hidden p-5 flex-col gap-4">
+        <div class="p-3 rounded-lg bg-error-soft text-red-700 font-body text-body-sm">Invalid email or password. 3 attempts remaining.</div>
+        <div>
+          <label class="block font-label text-label-md text-on-surface mb-1">Work Email</label>
+          <input type="email" value="staff@mogesyimercoffee.com" class="w-full rounded-lg border-error bg-surface font-body text-body-md">
+        </div>
+        <button type="button" onclick="showMAuth(&#39;login&#39;)" class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-label text-body-md font-semibold">Retry Sign In</button>
+      </div>
+
+      <!-- 3. 2FA -->
+      <div id="mauth-2fa" class="mauth-panel hidden p-5 flex-col gap-4">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-info-soft text-info font-label text-label-sm">2FA Required</span>
+          <h1 class="font-headline text-headline-lg text-on-surface mt-1.5">Enter 6-digit code</h1>
+        </div>
+        <input type="text" maxlength="6" placeholder="482 910" aria-label="6-digit code" class="w-full text-center tracking-widest rounded-lg border-outline bg-surface font-headline text-headline-md tabular-nums">
+        <button type="button" onclick="window.location.href=&#39;../cms-dashboard-mobile/CmsDashboardMobile.html&#39;" class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-label text-body-md font-semibold">Verify Code</button>
+      </div>
+
+      <!-- 4. FORGOT / RESET -->
+      <div id="mauth-forgot" class="mauth-panel hidden p-5 flex-col gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Reset password</h1>
+          <p class="font-body text-body-sm text-secondary-text mt-0.5">We will email a secure reset link to your staff inbox.</p>
+        </div>
+        <input type="email" placeholder="staff@mogesyimercoffee.com" aria-label="Staff email" class="w-full rounded-lg border-outline bg-surface font-body text-body-md">
+        <button type="button" onclick="showMAuth(&#39;login&#39;)" class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-label text-body-md font-semibold">Send Reset Link</button>
+      </div>
+
+      <!-- 5. SESSION EXPIRED -->
+      <div id="mauth-expired" class="mauth-panel hidden p-5 flex-col gap-3 text-center">
+        <span class="w-10 h-10 mx-auto rounded-full bg-warning-soft text-warning-text flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">schedule</span>
+        </span>
+        <h1 class="font-headline text-headline-md text-on-surface">Session expired</h1>
+        <p class="font-body text-body-sm text-secondary-text">Sign in again to resume editing safely.</p>
+        <button type="button" onclick="showMAuth(&#39;login&#39;)" class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-label text-body-md font-semibold">Sign In Again</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function showMAuth(id, btn) {
+      document.querySelectorAll('.mauth-panel').forEach(function (p) { p.classList.add('hidden'); p.classList.remove('flex'); });
+      var t = document.getElementById('mauth-' + id);
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      if (btn) {
+        document.querySelectorAll('.mauth-tab').forEach(function (x) {
+          x.classList.remove('bg-primary', 'text-on-primary');
+          x.classList.add('bg-surface-muted', 'border', 'border-outline', 'text-secondary-text');
+        });
+        btn.classList.remove('bg-surface-muted', 'border', 'border-outline', 'text-secondary-text');
+        btn.classList.add('bg-primary', 'text-on-primary');
+      }
+    }
+  </script>
+
+
+</body></html>

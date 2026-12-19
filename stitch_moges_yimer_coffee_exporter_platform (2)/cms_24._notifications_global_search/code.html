@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications &amp; Global Search — Moges Yimer CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#16865D",
+        "on-primary": "#FFFFFF",
+        "primary-hover": "#126E4C",
+        "primary-soft": "#E8F5EF",
+        "primary-text": "#0F6646",
+        sidebar: "#102B21",
+        "sidebar-hover": "#193D30",
+        "sidebar-active": "#16865D",
+        "on-sidebar": "#FFFFFF",
+        "on-sidebar-muted": "#A7C4B8",
+        surface: "#FFFFFF",
+        "surface-muted": "#F5F7FA",
+        "surface-subtle": "#EDF1F5",
+        "on-surface": "#17212B",
+        "secondary-text": "#475569",
+        outline: "#E2E8F0",
+        "outline-strong": "#CBD5E1",
+        info: "#2563EB",
+        "info-soft": "#EFF6FF",
+        warning: "#D97706",
+        "warning-text": "#B45309",
+        "warning-soft": "#FFFBEB",
+        error: "#DC2626",
+        "error-soft": "#FEF2F2"
+      },
+      fontFamily: {
+        display: ["Inter", "Manrope", "sans-serif"],
+        headline: ["Inter", "Manrope", "sans-serif"],
+        title: ["Inter", "Manrope", "sans-serif"],
+        body: ["Inter", "Manrope", "sans-serif"],
+        label: ["Inter", "Manrope", "sans-serif"],
+        ethiopic: ["Noto Sans Ethiopic", "sans-serif"]
+      },
+      fontSize: {
+        "display-md": ["28px", { lineHeight: "36px", letterSpacing: "-0.4px", fontWeight: "600" }],
+        "headline-lg": ["22px", { lineHeight: "30px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-md": ["18px", { lineHeight: "26px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "title-md": ["15px", { lineHeight: "22px", fontWeight: "600" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.2px", fontWeight: "600" }],
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.5px", fontWeight: "600" }],
+        "ethiopic-md": ["14px", { lineHeight: "22px", fontWeight: "500" }]
+      }
+    }
+  }
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-muted text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="hidden lg:flex w-64 shrink-0 bg-sidebar text-on-sidebar flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 px-5 flex items-center border-b border-on-sidebar/10">
+      <a href="../cms-dashboard/CmsDashboard.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label text-label-md">MY</span>
+        <div>
+          <span class="font-title text-title-md block leading-none">Moges Yimer</span>
+          <span class="font-label text-label-sm text-on-sidebar-muted">CMS Admin</span>
+        </div>
+      </a>
+    </div>
+    <nav class="flex-1 px-3 py-4 flex flex-col gap-5" aria-label="CMS Sidebar">
+      <div>
+        <span class="px-3 font-label text-label-sm uppercase text-on-sidebar-muted">Workspace</span>
+        <div class="mt-1.5 flex flex-col gap-0.5">
+          <a href="../cms-dashboard/CmsDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-body-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="CmsNotifications.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-primary text-on-primary font-label text-body-sm font-medium"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span><span>Notifications</span></a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-4 lg:px-6 flex items-center justify-between gap-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-secondary-text">
+        <span>Workspace</span><span>/</span><span class="font-medium text-on-surface">Notifications &amp; Global Search</span>
+      </nav>
+      <button type="button" onclick="document.getElementById(&#39;cmd-palette&#39;).classList.toggle(&#39;hidden&#39;)" class="px-3.5 py-1.5 rounded-lg border border-outline bg-surface-muted font-label text-body-sm text-on-surface">Command Palette (⌘K)</button>
+    </header>
+
+    <main class="flex-1 p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1440px] w-full mx-auto items-start">
+      <!-- NOTIFICATION CENTER -->
+      <div class="lg:col-span-7 bg-surface border border-outline rounded-xl p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-outline pb-3">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Notification Center</h1>
+            <p class="font-body text-body-sm text-secondary-text">Buyer alerts, publishing events, and certification reminders (Sample Data).</p>
+          </div>
+          <button type="button" class="font-label text-body-sm text-primary-text hover:underline whitespace-nowrap shrink-0">Mark all read</button>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="p-4 rounded-lg border border-primary/30 bg-primary-soft/40 flex items-start justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded-full bg-info-soft text-info font-label text-label-sm">Buyer Inquiry · Unread</span>
+              <h2 class="font-title text-title-md text-on-surface mt-1">New Bulk Export RFQ from Nordic Roast AB</h2>
+              <p class="font-body text-body-sm text-secondary-text">1x 20ft FCL FOB Djibouti · Yirgacheffe Kochere G1</p>
+            </div>
+            <span class="font-body text-body-sm text-secondary-text">12m ago</span>
+          </div>
+
+          <div class="p-4 rounded-lg border border-outline bg-surface-muted flex items-start justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded-full bg-warning-soft text-warning-text font-label text-label-sm">Compliance Alert</span>
+              <h2 class="font-title text-title-md text-on-surface mt-1">Certificate Record Renewal Due in 30 Days</h2>
+              <p class="font-body text-body-sm text-secondary-text">[Editable: Export Quality Certificate Placeholder]</p>
+            </div>
+            <span class="font-body text-body-sm text-secondary-text">3h ago</span>
+          </div>
+
+          <div class="p-4 rounded-lg border border-outline bg-surface flex items-start justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded-full bg-primary-soft text-primary-text font-label text-label-sm">Publishing</span>
+              <h2 class="font-title text-title-md text-on-surface mt-1">Homepage Hero Banner Published</h2>
+              <p class="font-body text-body-sm text-secondary-text">Published by Abebe Yimer · EN &amp; አማ</p>
+            </div>
+            <span class="font-body text-body-sm text-secondary-text">Yesterday</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GLOBAL COMMAND PALETTE PREVIEW -->
+      <div id="cmd-palette" class="lg:col-span-5 bg-surface border border-outline rounded-xl shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-outline flex items-center gap-2.5 bg-surface-muted">
+          <span class="material-symbols-outlined text-secondary-text text-headline-md" aria-hidden="true">search</span>
+          <input id="cmd-q" type="search" oninput="filterCmd()" value="Yirgacheffe" placeholder="Search products, pages, articles, media, inquiries..." aria-label="Command palette search" class="w-full bg-transparent border-0 p-0 font-body text-body-md focus:ring-0">
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-secondary-text">Instant Results</span>
+          <a href="../cms-pages/CmsPages.html" class="cmd-item p-2.5 rounded-lg hover:bg-surface-muted flex items-center justify-between">
+            <span class="font-body text-body-sm font-medium text-on-surface">Yirgacheffe Kochere Washed G1</span>
+            <span class="font-label text-label-sm text-secondary-text">Product</span>
+          </a>
+          <a href="../cms-page-builder/CmsPageBuilder.html" class="cmd-item p-2.5 rounded-lg hover:bg-surface-muted flex items-center justify-between">
+            <span class="font-body text-body-sm font-medium text-on-surface">Coffee Origins Page</span>
+            <span class="font-label text-label-sm text-secondary-text">Page</span>
+          </a>
+          <a href="../cms-dashboard/CmsDashboard.html" class="cmd-item p-2.5 rounded-lg hover:bg-surface-muted flex items-center justify-between">
+            <span class="font-body text-body-sm font-medium text-on-surface">RFQ-2026-104 (Nordic Roast AB)</span>
+            <span class="font-label text-label-sm text-secondary-text">Bulk RFQ</span>
+          </a>
+          <a href="../cms-homepage/CmsHomepage.html" class="cmd-item p-2.5 rounded-lg hover:bg-surface-muted flex items-center justify-between">
+            <span class="font-body text-body-sm font-medium text-on-surface">lot_yirgacheffe_washed.jpg</span>
+            <span class="font-label text-label-sm text-secondary-text">Media</span>
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function filterCmd() {
+      var q = (document.getElementById('cmd-q').value || '').toLowerCase();
+      document.querySelectorAll('.cmd-item').forEach(function (el) {
+        el.classList.toggle('hidden', q && el.textContent.toLowerCase().indexOf(q) === -1);
+      });
+    }
+  </script>
+
+
+</body></html>
