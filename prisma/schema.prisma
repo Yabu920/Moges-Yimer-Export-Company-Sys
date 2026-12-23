@@ -1,0 +1,579 @@
+// Production-oriented PostgreSQL + Prisma ORM Schema
+// Moges Yimer Beyene Coffee Exporter — Phase 3
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum InquiryStatus {
+  NEW
+  IN_REVIEW
+  REPLIED
+  QUOTED
+  SAMPLE_SENT
+  ARCHIVED
+  SPAM
+}
+
+enum NavLocation {
+  HEADER
+  FOOTER_COMPANY
+  FOOTER_COFFEE
+  FOOTER_BUYER
+  FOOTER_LEGAL
+}
+
+enum LotAvailability {
+  AVAILABLE
+  LIMITED
+  RESERVED
+  SEASONAL_REFERENCE
+  SOLD_OUT
+}
+
+enum LanguageCode {
+  EN
+  AM
+}
+
+// ==========================================
+// RBAC, ADMIN USERS & PERSISTENT SESSIONS
+// ==========================================
+
+model Role {
+  id          String           @id @default(cuid())
+  key         String           @unique // e.g. "SUPER_ADMIN", "CONTENT_MANAGER"
+  name        String
+  description String?
+  isSystem    Boolean          @default(false)
+  users       AdminUser[]
+  permissions RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  key         String           @unique // e.g. "content:write", "users:manage"
+  module      String
+  description String?
+  roles       RolePermission[]
+  createdAt   DateTime         @default(now())
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model AdminUser {
+  id                  String           @id @default(cuid())
+  email               String           @unique
+  fullName            String
+  passwordHash        String
+  isActive            Boolean          @default(true)
+  mustChangePassword  Boolean          @default(false)
+  roleId              String
+  role                Role             @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  lastLoginAt         DateTime?
+  passwordChangedAt   DateTime?
+  failedLoginAttempts Int              @default(0)
+  lockedUntil         DateTime?
+  sessions            AdminSession[]
+  auditLogs           AuditLog[]
+  authoredArticles    JournalArticle[]
+  uploadedMedia       MediaAsset[]
+  updatedPages        Page[]
+  updatedSettings     SiteSetting[]
+  assignedSamples     SampleRequest[]
+  assignedQuotes      BulkQuoteRequest[]
+  assignedContacts    ContactInquiry[]
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  @@index([roleId])
+  @@index([isActive])
+}
+
+model AdminSession {
+  id            String    @id @default(cuid())
+  userId        String
+  user          AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash     String    @unique // SHA-256 hex of opaque session token (never store raw token)
+  familyId      String    // Groups rotated sessions for revocation tracking
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  revokedReason String?
+  ipAddressHash String?
+  userAgent     String?
+  lastSeenAt    DateTime  @default(now())
+  createdAt     DateTime  @default(now())
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+// ==========================================
+// WEBSITE PAGES, SECTIONS & TRANSLATIONS
+// ==========================================
+
+model Page {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  template         String        @default("standard")
+  status           ContentStatus @default(DRAFT)
+  seoTitleEn       String?
+  seoTitleAm       String?
+  seoDescriptionEn String?
+  seoDescriptionAm String?
+  publishedAt      DateTime?
+  updatedById      String?
+  updatedBy        AdminUser?    @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+  sections         PageSection[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([status])
+}
+
+model PageSection {
+  id           String        @id @default(cuid())
+  pageId       String
+  page         Page          @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  sectionKey   String
+  sortOrder    Int           @default(0)
+  titleEn      String?
+  titleAm      String?
+  bodyEn       String?
+  bodyAm       String?
+  metadataJson Json?
+  status       ContentStatus @default(PUBLISHED)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([pageId, sectionKey])
+  @@index([pageId, sortOrder])
+}
+
+model Translation {
+  id        String       @id @default(cuid())
+  namespace String       @default("common")
+  key       String
+  language  LanguageCode
+  value     String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@unique([namespace, key, language])
+  @@index([namespace, language])
+}
+
+// ==========================================
+// MEDIA ASSETS
+// ==========================================
+
+model MediaAsset {
+  id              String           @id @default(cuid())
+  storageKey      String           @unique
+  publicUrl       String
+  mimeType        String
+  altEn           String
+  altAm           String
+  category        String           @default("general")
+  isIllustrative  Boolean          @default(true)
+  width           Int?
+  height          Int?
+  sizeBytes       Int?
+  uploadedById    String?
+  uploadedBy      AdminUser?       @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  status          ContentStatus    @default(PUBLISHED)
+  coffeeProducts  CoffeeProduct[]
+  journalArticles JournalArticle[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([category, status])
+}
+
+// ==========================================
+// COFFEE CATALOG, ORIGINS, FARMS & LOTS
+// ==========================================
+
+model CoffeeCategory {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  nameEn        String
+  nameAm        String
+  descriptionEn String?
+  descriptionAm String?
+  sortOrder     Int             @default(0)
+  status        ContentStatus   @default(PUBLISHED)
+  products      CoffeeProduct[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model CoffeeOrigin {
+  id                 String          @id @default(cuid())
+  slug               String          @unique
+  nameEn             String
+  nameAm             String
+  regionGroup        String
+  elevationText      String?
+  harvestWindowEn    String?
+  harvestWindowAm    String?
+  processingStylesEn String?
+  processingStylesAm String?
+  sensoryProfileEn   String?
+  sensoryProfileAm   String?
+  summaryEn          String
+  summaryAm          String
+  mapX               Int?
+  mapY               Int?
+  status             ContentStatus   @default(PUBLISHED)
+  farms              Farm[]
+  products           CoffeeProduct[]
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  @@index([status])
+  @@index([regionGroup])
+}
+
+model Farm {
+  id             String          @id @default(cuid())
+  slug           String          @unique
+  originId       String
+  origin         CoffeeOrigin    @relation(fields: [originId], references: [id], onDelete: Restrict)
+  nameEn         String
+  nameAm         String
+  altitudeText   String?
+  descriptionEn  String
+  descriptionAm  String
+  isIllustrative Boolean         @default(true)
+  status         ContentStatus   @default(DRAFT)
+  products       CoffeeProduct[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([originId, status])
+}
+
+model CoffeeProduct {
+  id                 String                       @id @default(cuid())
+  slug               String                       @unique
+  categoryId         String?
+  category           CoffeeCategory?              @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  originId           String
+  origin             CoffeeOrigin                 @relation(fields: [originId], references: [id], onDelete: Restrict)
+  farmId             String?
+  farm               Farm?                        @relation(fields: [farmId], references: [id], onDelete: SetNull)
+  titleEn            String
+  titleAm            String
+  shortTitleEn       String
+  shortTitleAm       String
+  processType        String                       // e.g. "washed" | "natural" | "washed-natural"
+  processLabelEn     String
+  processLabelAm     String
+  elevationText      String?
+  varietyText        String?
+  cupProfileEn       String?
+  cupProfileAm       String?
+  descriptionEn      String
+  descriptionAm      String
+  isReferenceProfile Boolean                      @default(true)
+  isFeatured         Boolean                      @default(false)
+  status             ContentStatus                @default(DRAFT)
+  heroMediaId        String?
+  heroMedia          MediaAsset?                  @relation(fields: [heroMediaId], references: [id], onDelete: SetNull)
+  publishedAt        DateTime?
+  lots               CoffeeLot[]
+  specifications     QualitySpecification[]
+  certifications     CoffeeProductCertification[]
+  createdAt          DateTime                     @default(now())
+  updatedAt          DateTime                     @updatedAt
+
+  @@index([status, isFeatured])
+  @@index([originId, status])
+  @@index([categoryId])
+}
+
+model CoffeeLot {
+  id           String          @id @default(cuid())
+  lotCode      String          @unique
+  productId    String
+  product      CoffeeProduct   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  cropYear     String
+  availability LotAvailability @default(SEASONAL_REFERENCE)
+  moisturePct  Decimal?        @db.Decimal(4, 2)
+  screenSize   String?
+  bagCount     Int?
+  bagWeightKg  Int?            @default(60)
+  notes        String?
+  status       ContentStatus   @default(DRAFT)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([productId, status])
+  @@index([availability])
+}
+
+model QualitySpecification {
+  id        String        @id @default(cuid())
+  productId String
+  product   CoffeeProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  specKey   String
+  labelEn   String
+  labelAm   String
+  valueEn   String
+  valueAm   String
+  sortOrder Int           @default(0)
+
+  @@unique([productId, specKey])
+  @@index([productId, sortOrder])
+}
+
+model Certification {
+  id          String                       @id @default(cuid())
+  slug        String                       @unique
+  name        String
+  issuingBody String?
+  description String?
+  status      ContentStatus                @default(DRAFT)
+  products    CoffeeProductCertification[]
+  createdAt   DateTime                     @default(now())
+  updatedAt   DateTime                     @updatedAt
+}
+
+model CoffeeProductCertification {
+  productId       String
+  certificationId String
+  verifiedAt      DateTime?
+  product         CoffeeProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  certification   Certification @relation(fields: [certificationId], references: [id], onDelete: Cascade)
+
+  @@id([productId, certificationId])
+  @@index([certificationId])
+}
+
+// ==========================================
+// JOURNAL & FAQ
+// ==========================================
+
+model JournalArticle {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  categoryEn   String
+  categoryAm   String
+  titleEn      String
+  titleAm      String
+  excerptEn    String
+  excerptAm    String
+  bodyEn       String
+  bodyAm       String
+  readTimeEn   String?
+  readTimeAm   String?
+  coverMediaId String?
+  coverMedia   MediaAsset?   @relation(fields: [coverMediaId], references: [id], onDelete: SetNull)
+  authorId     String?
+  author       AdminUser?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  status       ContentStatus @default(DRAFT)
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model FaqCategory {
+  id        String        @id @default(cuid())
+  slug      String        @unique
+  nameEn    String
+  nameAm    String
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(PUBLISHED)
+  entries   FaqEntry[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model FaqEntry {
+  id         String        @id @default(cuid())
+  categoryId String
+  category   FaqCategory   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  slug       String        @unique
+  questionEn String
+  questionAm String
+  answerEn   String
+  answerAm   String
+  sortOrder  Int           @default(0)
+  status     ContentStatus @default(PUBLISHED)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([categoryId, status, sortOrder])
+}
+
+// ==========================================
+// NAVIGATION, FOOTER & SITE SETTINGS
+// ==========================================
+
+model NavigationItem {
+  id            String           @id @default(cuid())
+  location      NavLocation
+  parentId      String?
+  parent        NavigationItem?  @relation("NavHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children      NavigationItem[] @relation("NavHierarchy")
+  labelEn       String
+  labelAm       String
+  descriptionEn String?
+  descriptionAm String?
+  href          String
+  sortOrder     Int              @default(0)
+  isVisible     Boolean          @default(true)
+  isExternal    Boolean          @default(false)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([location, isVisible, sortOrder])
+  @@index([parentId])
+}
+
+model SiteSetting {
+  id          String     @id @default(cuid())
+  key         String     @unique
+  group       String     @default("general")
+  valueJson   Json
+  description String?
+  isPublic    Boolean    @default(false)
+  updatedById String?
+  updatedBy   AdminUser? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedAt   DateTime   @updatedAt
+
+  @@index([group])
+  @@index([isPublic])
+}
+
+// ==========================================
+// PUBLIC INQUIRIES & BUYER REQUESTS
+// ==========================================
+
+model SampleRequest {
+  id               String        @id @default(cuid())
+  referenceNumber  String        @unique
+  idempotencyKey   String        @unique
+  companyName      String
+  contactName      String
+  email            String
+  country          String
+  city             String?
+  businessType     String
+  selectedProfiles String[]
+  message          String
+  status           InquiryStatus @default(NEW)
+  assignedToId     String?
+  assignedTo       AdminUser?    @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+  internalNotes    String?
+  sourceIpHash     String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model BulkQuoteRequest {
+  id                String        @id @default(cuid())
+  referenceNumber   String        @unique
+  idempotencyKey    String        @unique
+  companyName       String
+  contactName       String
+  email             String
+  country           String
+  coffeeProfile     String
+  processPreference String
+  volumeRange       String
+  incoterm          String
+  packaging         String
+  targetWindow      String?
+  message           String
+  status            InquiryStatus @default(NEW)
+  assignedToId      String?
+  assignedTo        AdminUser?    @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+  internalNotes     String?
+  sourceIpHash      String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model ContactInquiry {
+  id              String        @id @default(cuid())
+  referenceNumber String        @unique
+  idempotencyKey  String        @unique
+  companyName     String
+  contactName     String
+  email           String
+  country         String?
+  topic           String
+  message         String
+  status          InquiryStatus @default(NEW)
+  assignedToId    String?
+  assignedTo      AdminUser?    @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+  internalNotes   String?
+  sourceIpHash    String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+// ==========================================
+// AUDIT LOGGING
+// ==========================================
+
+model AuditLog {
+  id            String     @id @default(cuid())
+  actorId       String?
+  actor         AdminUser? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action        String     // e.g. "AUTH_LOGIN_SUCCESS", "INQUIRY_SUBMITTED"
+  resourceType  String     // e.g. "AdminUser", "SampleRequest", "System"
+  resourceId    String?
+  summary       String
+  metadataJson  Json?
+  ipAddressHash String?
+  userAgent     String?
+  createdAt     DateTime   @default(now())
+
+  @@index([action, createdAt])
+  @@index([actorId, createdAt])
+  @@index([resourceType, resourceId])
+}
